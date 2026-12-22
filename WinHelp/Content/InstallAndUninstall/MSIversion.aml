@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="57a6e7c8-275a-4d03-a151-d4dea78b3f19" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>For the installer version</para>
+    </introduction>
+
+      <section address="Section1">
+        <title>Running on start up</title>
+        <content>
+          <para>
+            When you start EvMUTE its icon will reside in the task tray and it will be set to automatically run from the next time you start your pc.
+          </para>
+          <para>
+            If you right-click the task tray icon and select "Exit" from the menu, automatic startup will be disabled and it will not run upon starting your pc.
+          </para>
+          <para>
+            Please initiate EvMUTE from the start menu in order to resume automatic startup.
+          </para>
+        </content>
+      </section>
+      <section address="Section2">
+          <title>How to Uninstall</title>
+          <content>
+              <para>To uninstall, select EvMUTE from "Installed apps" / "Apps &amp; features" in Windows Settings, or double-click EvMUTE in "Programs and Features" located in the Control Panel.</para>
+              <para>Uninstalling removes EvMUTE's startup registration and saved settings for the current user.</para>
+              <mediaLink>
+                <image xlink:href="uninstall_apps_US" placement="near" />
+              </mediaLink>
+          </content>
+      </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

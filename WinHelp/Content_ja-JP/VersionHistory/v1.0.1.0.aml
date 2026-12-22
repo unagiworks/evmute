@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="9E04FF3B-265E-4726-8715-2F3C96268466" revisionNumber="1">
+	<developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+		<introduction>
+			<para>Version 1.0.1.0 was released on <date>2019/02/20</date>.
+			</para>
+		</introduction>
+
+		<section>
+			<title>変更点</title>
+			<content>
+
+				<list class="bullet">
+					<listItem>
+						<para>モダンスタンバイ環境において、初回起動時に意図せずミュートにしてしまう不具合を修正</para>
+					</listItem>
+
+				</list>
+
+			</content>
+		</section>
+
+		<relatedTopics>
+			<link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+		</relatedTopics>
+
+	</developerConceptualDocument>
+</topic>

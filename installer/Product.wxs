@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+<Package
+InstallerVersion="500"    200以上にしないとPerUserが無い。ARMは500
+Scope="perMachine"        初回起動でperMachineにしないと、ProgramFilesFolderがperUser用に初期化されてしまう。これを指定するとALLUSERS=1が初期設定される
+/>
+<Property Id="MSIINSTALLPERUSER" Value="{}" />
+<Property Id="MSIINSTALLPERUSER" Value="1" /> このプロパティを定義していないせいでperUserで昇格が起きてしまう
+<Property Id="ALLUSERS" Value="1" />
+<Property Id="ALLUSERS" Value="2" />  WixUIの標準では"{}"になっている。２を使うと各種ダイアログのシールドマークが誤認識する
+TODO:OSバージョンを規定する
+* History of Product Id:
+  v0.2.0 "008CB03F-27BC-4108-ACE3-666691F9C5E2"
+  v0.2.1 "7DE567BC-4BB9-41B4-A07B-8C2334BEF969"
+  v1.0.0 "7DE567BC-4BB9-41B4-A07B-8C2334BEF969"
+  v1.0.1 "CA6FBE6E-4819-44D0-81EC-C75A267C4D70"
+  v1.0.2 "{82F586F1-A41A-4FAD-8690-F5F10845E2E1}"
+  v1.0.3 "{DBE16A6D-BBFE-4893-93D4-1BB11CF62413}"
+  v1.0.4 "{4FAE1F07-939A-4F69-9B5F-0DB11E16A8A1}" MSI Release無し
+  v1.0.5 "{F9EEFB81-6132-4327-BD57-C10D168C0BCF}"
+-->
+<?define ProductName='EvMUTE' ?>
+<?define ProductVersion="!(bind.fileVersion.EvMUTE_exe)" ?>
+<?if $(var.InstallerPlatform) = x64 ?>
+<?define ProductNameTitle = "EvMUTE version !(bind.fileVersion.EvMUTE_exe) (64-bit)" ?>
+<?define ProgramFilesFolder = "ProgramFiles64Folder" ?>
+<?define WixUIArch = "X64" ?>
+<?elseif $(var.InstallerPlatform) = arm64 ?>
+<?define ProductNameTitle = "EvMUTE version !(bind.fileVersion.EvMUTE_exe) (ARM64)" ?>
+<?define ProgramFilesFolder = "ProgramFiles64Folder" ?>
+<?define WixUIArch = "A64" ?>
+<?else ?>
+<?define ProductNameTitle = "EvMUTE version !(bind.fileVersion.EvMUTE_exe) (32-bit)" ?>
+<?define ProgramFilesFolder = "ProgramFilesFolder" ?>
+<?define WixUIArch = "X86" ?>
+<?endif ?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package ProductCode="{F9EEFB81-6132-4327-BD57-C10D168C0BCF}"
+           Name="$(var.ProductNameTitle)"
+           Language="1033"
+           Version="$(var.ProductVersion)"
+           Manufacturer="UnagiWORKS"
+           UpgradeCode="{71CC867D-DB41-440E-8DE9-A17F0F6EE59A}"
+           InstallerVersion="500"
+           Compressed="yes"
+           Scope="perMachine">
+
+    <Upgrade Id="{71CC867D-DB41-440E-8DE9-A17F0F6EE59A}">
+      <UpgradeVersion OnlyDetect="no"
+                      Property="WIX_UPGRADE_DETECTED"
+                      Maximum="$(var.ProductVersion)"
+                      IncludeMaximum="no"
+                      MigrateFeatures="yes" />
+      <UpgradeVersion OnlyDetect="yes"
+                      Property="WIX_DOWNGRADE_DETECTED"
+                      Minimum="$(var.ProductVersion)"
+                      IncludeMinimum="no" />
+    </Upgrade>
+
+    <Launch Condition="Installed OR NOT WIX_DOWNGRADE_DETECTED"
+            Message="A newer version of [ProductName] is already installed." />
+
+    <?if $(var.InstallerPlatform) = x64 or $(var.InstallerPlatform) = arm64 ?>
+      <Launch Condition="Installed OR (VersionNT64 &gt;= 603)"
+              Message="This application requires Windows 10 or Windows 11." />
+    <?else ?>
+      <Launch Condition="Installed OR (VersionNT &gt;= 603)"
+              Message="This application requires Windows 10 or Windows 11." />
+    <?endif ?>
+
+    <Icon Id="EvMUTE_ico" SourceFile="images\EvMUTE.ico" />
+    <Property Id="ARPPRODUCTICON" Value="EvMUTE_ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://www.unagiworks.net/evmute/" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://www.unagiworks.net/evmute/" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Feature Id="ProductFeature" Title="EvMUTE" Level="1" AllowAdvertise="no" AllowAbsent="no">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+
+    <Property Id="DISABLEADVTSHORTCUTS" Value="1" />
+    <Property Id="WIXUI_INSTALLDIR" Value="APPLICATIONFOLDER" />
+    <Property Id="ApplicationFolderName" Value="UnagiWORKS\EvMUTE" />
+    <WixVariable Id="WixUIDialogBmp" Value="images\dlgbmp_evmute.bmp" />
+    <WixVariable Id="WixUISupportPerUser" Value="1" />
+    <WixVariable Id="WixUISupportPerMachine" Value="1" />
+
+    <!-- ========================================== -->
+    <PropertyRef Id="ApplicationFolderName" />
+
+    <SetProperty Id="WixPerUserFolder" Value="[LocalAppDataFolder][ApplicationFolderName]" Before="CostFinalize" Sequence="both" />
+    <SetProperty Id="WixPerMachineFolder" Value="[$(var.ProgramFilesFolder)][ApplicationFolderName]" After="SetWixPerUserFolder" Sequence="both" />
+
+    <CustomAction Id="MySetPerUserFolder" Property="APPLICATIONFOLDER" Value="[WixPerUserFolder]" Execute="immediate" />
+    <CustomAction Id="MySetPerMachineFolder" Property="APPLICATIONFOLDER" Value="[WixPerMachineFolder]" Execute="immediate" />
+
+    <InstallExecuteSequence>
+      <Custom Action="MySetPerUserFolder" After="SetWixPerMachineFolder" Condition="ACTION=&quot;INSTALL&quot; AND (ALLUSERS=&quot;&quot; OR (ALLUSERS=2 AND (NOT Privileged)))" />
+      <Custom Action="MySetPerMachineFolder" After="MySetPerUserFolder" Condition="ACTION=&quot;INSTALL&quot; AND WIXUI_INSTALLDIR_VALID=&quot;&quot; AND (ALLUSERS=1 OR (ALLUSERS=2 AND Privileged))" />
+
+      <Custom Action="RunFindRelatedProducts" Before="FindRelatedProducts" Condition="NOT Installed" />
+      <RemoveExistingProducts After="InstallValidate" />
+      <Custom Action="RemoveUserStartup" After="InstallFinalize" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveUserSettings" After="RemoveUserStartup" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <InstallUISequence>
+      <Custom Action="MySetPerUserFolder" After="SetWixPerMachineFolder" Condition="ACTION=&quot;INSTALL&quot; AND (ALLUSERS=&quot;&quot; OR (ALLUSERS=2 AND (NOT Privileged)))" />
+      <Custom Action="MySetPerMachineFolder" After="MySetPerUserFolder" Condition="ACTION=&quot;INSTALL&quot; AND WIXUI_INSTALLDIR_VALID=&quot;&quot; AND (ALLUSERS=1 OR (ALLUSERS=2 AND Privileged))" />
+
+      <Custom Action="RunFindRelatedProducts" Before="FindRelatedProducts" Condition="NOT Installed" />
+
+      <Show Dialog="override WelcomeDlg" Before="AdvancedWelcomeDlg" Condition="ElverWixUpgradeDetected = &quot;perUser&quot; OR (Installed AND PATCH)" />
+    </InstallUISequence>
+
+    <!-- ========================================== -->
+    <Property Id="ElverWixShellExecParam" Value="{}" />
+    <CustomAction Id="LaunchApplication" BinaryRef="ElverWixUtilities" DllEntry="ElverWixShellExec" Execute="immediate" Impersonate="yes" />
+    <CustomAction Id="RunFindRelatedProducts" BinaryRef="ElverWixUtilities" DllEntry="ElverFindRelatedProducts" Execute="immediate" Impersonate="yes" />
+    <CustomAction Id="RemoveUserStartup" BinaryRef="ElverWixUtilities" DllEntry="ElverWixRemoveUserStartup" Execute="immediate" Impersonate="yes" />
+    <CustomAction Id="RemoveUserSettings" BinaryRef="ElverWixUtilities" DllEntry="ElverWixRemoveUserSettings" Execute="immediate" Impersonate="yes" />
+    <Binary Id="ElverWixUtilities" SourceFile="..\bin\$(var.Platform)\$(var.Configuration)\ElverWixUtilities.dll" />
+
+    <!-- ========================================== -->
+    <Property Id="WixAppFolder" Value="WixPerMachineFolder" />
+    <Property Id="MSIINSTALLPERUSER" Value="{}" />
+
+    <!-- ========================================== -->
+    <UI>
+      <TextStyle Id="WixUI_Font_Normal" FaceName="!(loc.Advanced_Font_FaceName)" Size="!(loc.Advanced_Font_Normal_Size)" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="!(loc.Advanced_Font_FaceName)" Size="!(loc.Advanced_Font_Bigger_Size)" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="!(loc.Advanced_Font_FaceName)" Size="!(loc.Advanced_Font_Title_Size)" Bold="yes" />
+      <TextStyle Id="WixUI_Font_Emphasized" FaceName="!(loc.Advanced_Font_FaceName)" Size="!(loc.Advanced_Font_Emphasized_Size)" Bold="yes" />
+
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WixUI_Mode" Value="Advanced" />
+      <Property Id="ARPNOMODIFY" Value="1" />
+
+      <DialogRef Id="BrowseDlg" />
+      <DialogRef Id="DiskCostDlg" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="WelcomeDlg" />
+
+      <Publish Dialog="BrowseDlg" Control="OK" Event="DoAction" Value="WixUIValidatePath_$(var.WixUIArch)" Order="1" Condition="1" />
+      <Publish Dialog="BrowseDlg" Control="OK" Event="SpawnDialog" Value="InvalidDirDlg" Order="2" Condition="WIXUI_INSTALLDIR_VALID&lt;&gt;&quot;1&quot;" />
+
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Event="NewDialog" Value="InstallDirDlg" Order="1" Condition="!(wix.WixUISupportPerMachine) AND NOT !(wix.WixUISupportPerUser)" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Property="WixAppFolder" Value="WixPerUserFolder" Order="2" Condition="1" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Property="ALLUSERS" Value="{}" Order="3" Condition="1" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Property="APPLICATIONFOLDER" Value="[WixPerUserFolder]" Order="4" Condition="1" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Property="MSIINSTALLPERUSER" Value="1" Order="5" Condition="1" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Event="NewDialog" Value="InstallScopeDlg" Order="6" Condition="!(wix.WixUISupportPerMachine) AND !(wix.WixUISupportPerUser)" />
+      <Publish Dialog="AdvancedWelcomeDlg" Control="Advanced" Event="NewDialog" Value="VerifyReadyDlg" Order="7" Condition="NOT !(wix.WixUISupportPerMachine)" />
+
+      <Publish Dialog="InstallScopeDlg" Control="Back" Property="WixAppFolder" Value="WixPerMachineFolder" Order="1" Condition="1" />
+      <Publish Dialog="InstallScopeDlg" Control="Back" Property="ALLUSERS" Value="1" Order="2" Condition="1" />
+      <Publish Dialog="InstallScopeDlg" Control="Back" Property="APPLICATIONFOLDER" Value="[WixPerMachineFolder]" Order="3" Condition="1" />
+      <Publish Dialog="InstallScopeDlg" Control="Back" Property="MSIINSTALLPERUSER" Value="{}" Order="4" Condition="1" />
+      <Publish Dialog="InstallScopeDlg" Control="Back" Event="NewDialog" Value="AdvancedWelcomeDlg" Order="5" Condition="1" />
+      <!-- override default WixAppFolder of WixPerMachineFolder as standard user won't be shown the radio group to set WixAppFolder -->
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="WixAppFolder" Value="WixPerUserFolder" Order="1" Condition="!(wix.WixUISupportPerUser) AND NOT Privileged" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="ALLUSERS" Value="{}" Order="2" Condition="WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="ALLUSERS" Value="1" Order="3" Condition="WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="APPLICATIONFOLDER" Value="[WixPerUserFolder]" Order="4" Condition="WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="APPLICATIONFOLDER" Value="[WixPerMachineFolder]" Order="5" Condition="WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="MSIINSTALLPERUSER" Value="1" Order="6" Condition="WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Property="MSIINSTALLPERUSER" Value="{}" Order="7" Condition="WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="8" Condition="WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="InstallScopeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="9" Condition="WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="InstallScopeDlg" Condition="!(wix.WixUISupportPerUser)" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="AdvancedWelcomeDlg" Condition="NOT !(wix.WixUISupportPerUser)" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SetTargetPath" Value="[WIXUI_INSTALLDIR]" Order="1" Condition="1" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="DoAction" Value="WixUIValidatePath_$(var.WixUIArch)" Order="2" Condition="NOT WIXUI_DONTVALIDATEPATH" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SpawnDialog" Value="InvalidDirDlg" Order="3" Condition="NOT WIXUI_DONTVALIDATEPATH AND WIXUI_INSTALLDIR_VALID&lt;&gt;&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="4" Condition="WIXUI_DONTVALIDATEPATH OR WIXUI_INSTALLDIR_VALID=&quot;1&quot;" />
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Property="_BrowseProperty" Value="[WIXUI_INSTALLDIR]" Order="1" Condition="1" />
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Event="SpawnDialog" Value="BrowseDlg" Order="2" Condition="1" />
+
+      <Publish Dialog="FeaturesDlg" Control="Back" Event="NewDialog" Value="InstallScopeDlg" Condition="NOT Installed AND WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="FeaturesDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" Condition="NOT Installed AND WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+      <Publish Dialog="FeaturesDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Condition="Installed" />
+
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" Condition="1" />
+
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" Condition="1" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" Condition="1" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" Condition="1" />
+
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="1" Condition="Installed AND NOT PATCH" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="ElverWixUpgradeDetected = &quot;perUser&quot; OR (Installed AND PATCH)" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallScopeDlg" Order="3" Condition="NOT ElverWixUpgradeDetected = &quot;perUser&quot; AND WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" Order="4" Condition="NOT ElverWixUpgradeDetected = &quot;perUser&quot; AND WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+
+      <Publish Dialog="WelcomeDlg" Control="Next" Property="WixAppFolder" Value="WixPerUserFolder" Order="2" Condition="ElverWixUpgradeDetected = &quot;perUser&quot;" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Property="ALLUSERS" Value="{}" Order="3" Condition="ElverWixUpgradeDetected = &quot;perUser&quot;" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Property="APPLICATIONFOLDER" Value="[WixPerUserFolder]" Order="4" Condition="ElverWixUpgradeDetected = &quot;perUser&quot;" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Property="MSIINSTALLPERUSER" Value="1" Order="5" Condition="ElverWixUpgradeDetected = &quot;perUser&quot;" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="6" Condition="ElverWixUpgradeDetected = &quot;perUser&quot; OR (Installed AND PATCH)" />
+
+      <Publish Dialog="ExitDialog" Control="Finish" Property="ElverWixShellExecTarget" Value="[WixPerUserFolder]\evmute.exe" Order="1" Condition="WixAppFolder = &quot;WixPerUserFolder&quot;" />
+      <Publish Dialog="ExitDialog" Control="Finish" Property="ElverWixShellExecTarget" Value="[#EvMUTE_exe]" Order="2" Condition="WixAppFolder = &quot;WixPerMachineFolder&quot;" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApplication" Order="3" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 And Not Installed" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" Condition="1" />
+    </UI>
+
+    <UIRef Id="WixUI_Common" />
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch EvMUTE" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="$(var.ProgramFilesFolder)">
+      <Directory Id="APPLICATIONFOLDER" Name="EvMuteAppFolder">
+        <Component Id="MainExecutable" Guid="{7CBECF8A-78AC-4D16-90B7-1CBEA2ACD0AE}">
+          <File Id="EvMUTE_exe"
+                Name="EvMUTE.exe"
+                Source="..\bin\$(var.Platform)\$(var.Configuration)\evmute.exe"
+                KeyPath="yes">
+            <Shortcut Id="EvMUTE_lnk" Name="$(var.ProductName)" Directory="ProgramMenuFolder" WorkingDirectory="APPLICATIONFOLDER" Arguments="--autostart" Advertise="yes" />
+          </File>
+          <util:RestartResource Id="restartmanager" ProcessName="evmute.exe" />
+        </Component>
+        <Component Id="EvMUTE_HELP_DEFAULT" Guid="{2F866F95-D343-4F33-85FA-9590D2D1ACB2}">
+          <File Id="EvMUTE_CHM_EN_US" Name="EvMUTE.chm" KeyPath="yes" Source="..\WinHelp\Help\en-US\evmute.chm" />
+        </Component>
+        <Directory Id="ja_JP" Name="ja-JP">
+          <Component Id="EvMUTE_HELP_JA_JP" Guid="{D1A21CB1-19FB-4069-9180-6BFFCAC940E0}">
+            <File Id="EvMUTE_CHM_JA_JP" Name="EvMUTE.chm" KeyPath="yes" Source="..\WinHelp\Help\ja-JP\evmute.chm" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="APPLICATIONFOLDER">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="EvMUTE_HELP_DEFAULT" />
+      <ComponentRef Id="EvMUTE_HELP_JA_JP" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>

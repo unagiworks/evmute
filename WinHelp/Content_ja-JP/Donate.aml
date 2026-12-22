@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="4e6d55c3-689f-49b7-aeb7-82ba88d3c33d" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>ソフトウェア開発への支援方法について。</para>
+    </introduction>
+
+    <section>
+      <title>EvMUTE 開発への寄付・ご支援について</title>
+      <content>
+        <para>
+          EvMUTE はフリーソフトウェアとして公開しています。今後の開発継続にご支援いただける方は、以下の GitHub Sponsors よりご検討いただけると幸いです。
+        </para>
+        <para>
+          GitHub Sponsors :
+          <externalLink>
+            <linkText>https://github.com/sponsors/unagiworks</linkText>
+            <linkAlternateText>GitHub Sponsors - unagiworks</linkAlternateText>
+            <linkUri>https://github.com/sponsors/unagiworks</linkUri>
+          </externalLink>
+        </para>
+      </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

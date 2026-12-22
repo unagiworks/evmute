@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="5a2be5d6-b99f-45e8-9af6-3f985f3686be" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>EvMUTE の動作条件は以下の通りです。</para>
+    </introduction>
+
+    <section address="Section1">
+      <title>動作条件</title>
+      <content>
+        <para>OS:</para>
+        <list class="bullet">
+          <listItem>
+            <para>Windows 10</para>
+          </listItem>
+          <listItem>
+            <para>Windows 11</para>
+          </listItem>
+          <listItem>
+            <para>Windows 10 / 11 S (Microsoft Store 版のみ)</para>
+          </listItem>
+        </list>
+        <para>CPU:</para>
+        <list class="bullet">
+          <listItem>
+            <para>x86-based 32-bit processor</para>
+          </listItem>
+          <listItem>
+            <para>x64-based 64-bit processor</para>
+          </listItem>
+          <listItem>
+            <para>ARM-based 64-bit processor</para>
+          </listItem>
+        </list>
+      </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="c883e95a-9db0-47b6-aca7-a623ed49a986" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+      <para>EvMUTE の操作方法</para>
+    </introduction>
+    <section address="Section1">
+      <title>使い方</title>
+      <content>
+        <para>
+          タスクトレイアイコンを左クリックすると消音の解除ができます。<lineBreak />
+          タスクトレイアイコンを右クリックすると、各種設定メニューが表示されます。
+        </para>
+        <mediaLink>
+          <image xlink:href="EvMUTE_Menu" placement="near" />
+        </mediaLink>
+      </content>
+    </section>
+    <section address="Section3">
+      <title>メニュー</title>
+      <content>
+        <list class="bullet">
+          <listItem>
+            <para>
+              <ui>サスペンドした時に消音する</ui> -
+              チェックマークを付けると、サスペンド時にサウンドを消音するモードになります。
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>サインアウトした時に消音する</ui> -
+              チェックマークを付けると、サインアウト時にサウンドを消音するモードになります。
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>消音を解除する時にテストサウンドを再生する</ui> -
+              チェックマークを付けると、タスクトレイアイコンを左クリックした時の消音を解除する際にテストサウンドを出力します。
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>ヘルプ...</ui> -
+              このヘルプファイルを表示します。
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>バージョン情報...</ui> -
+              EvMUTEのバージョン番号やライセンス、サポート情報を表示します。
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>終了</ui> -
+              常駐を解除します。
+            </para>
+            <para>
+              このメニューを選択すると、プログラムが終了すると同時に、次の PC 起動時から EvMUTE がスタートアップ起動しなくなります。<lineBreak />
+              再度常駐を開始したい場合は、スタートメニューから EvMUTE を起動してください。
+            </para>
+          </listItem>
+        </list>
+      </content>
+    </section>
+    <relatedTopics>
+      <link xlink:href="87574cc5-3dec-443b-88a2-ec4b752a9c71" />
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

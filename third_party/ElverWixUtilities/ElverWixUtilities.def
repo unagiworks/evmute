@@ -1,0 +1,7 @@
+LIBRARY ElverWixUtilities
+EXPORTS
+    ElverWixPathUnExpandAndQuote
+    ElverWixShellExec
+    ElverFindRelatedProducts
+    ElverWixRemoveUserStartup
+    ElverWixRemoveUserSettings

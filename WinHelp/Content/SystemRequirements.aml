@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="5a2be5d6-b99f-45e8-9af6-3f985f3686be" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>This page contains the minimum system requirements for the EvMUTE.</para>
+    </introduction>
+
+    <section address="Section1">
+      <title>System requirements for EvMUTE</title>
+      <content>
+        <para>OS:</para>
+        <list class="bullet">
+          <listItem>
+            <para>Windows 10</para>
+          </listItem>
+          <listItem>
+            <para>Windows 11</para>
+          </listItem>
+          <listItem>
+            <para>Windows 10 / 11 S (Only Microsoft Store version)</para>
+          </listItem>
+        </list>
+        <para>CPU:</para>
+        <list class="bullet">
+          <listItem>
+            <para>x86-based 32-bit processor</para>
+          </listItem>
+          <listItem>
+            <para>x64-based 64-bit processor</para>
+          </listItem>
+          <listItem>
+            <para>ARM-based 64-bit processor</para>
+          </listItem>
+        </list>
+      </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

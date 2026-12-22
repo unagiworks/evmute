@@ -1,0 +1,18 @@
+﻿/* Start JA-JP locale-specific CSS */
+body
+{
+	font-family: "Meiryo", "ＭＳ Ｐゴシック";
+}
+pre
+{
+  font-family: "Meiryo", "ＭＳ Ｐゴシック", Consolas, Courier, monospace, ＭＳ ゴシック;
+}
+span.tt
+{
+  font-family: "Meiryo", "ＭＳ Ｐゴシック", Consolas, Courier, monospace, ＭＳ ゴシック;
+}
+span.code
+{
+	font-family: "Meiryo", "ＭＳ Ｐゴシック", Consolas, Courier, monospace, ＭＳ ゴシック;
+}
+/* End locale-specific CSS */

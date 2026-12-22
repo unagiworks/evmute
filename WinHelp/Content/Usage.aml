@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="c883e95a-9db0-47b6-aca7-a623ed49a986" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+      <para>Operating EvMUTE.</para>
+    </introduction>
+    <section address="Section1">
+      <title>Usage</title>
+      <content>
+        <para>
+          Left-click the task tray icon to unmute.<lineBreak />
+          Right-click the task tray icon to display a menu of settings.
+        </para>
+        <mediaLink>
+          <image xlink:href="EvMUTE_Menu_US" placement="near" />
+        </mediaLink>
+      </content>
+    </section>
+    <section address="Section3">
+      <title>About setting menu</title>
+      <content>
+        <list class="bullet">
+          <listItem>
+            <para>
+              <ui>Mute when suspended</ui> -
+              Select to mute the sounds outputted when your computer goes into standby/sleep mode.
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>Mute when signing out</ui> -
+              Select to mute the sounds outputted when signing out.
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>Play a test sound upon unmuting</ui> -
+              Select to activate output of a test sound which will play when you left-click the task tray icon to unmute.
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>Help...</ui> -
+              Displays this help file.
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>About...</ui> -
+              Display the version number and license and support information for EvMUTE.
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <ui>Exit</ui> -
+              Disable background operation.
+            </para>
+            <para>
+              Select this option to close EvMUTE and prevent it from running on startup the next time you turn on your pc.<lineBreak />
+              To resume background operation, please initiate EvMUTE from the start menu.
+            </para>
+          </listItem>
+        </list>
+      </content>
+    </section>
+    <relatedTopics>
+      <link xlink:href="87574cc5-3dec-443b-88a2-ec4b752a9c71" />
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

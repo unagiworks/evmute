@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<topic id="1793ef19-008d-48a4-b379-f1e12e9bb6e8" revisionNumber="1">
+  <developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+      <para>
+        Version 1.0.5.0 was released on <date>2026/12/19</date>.
+      </para>
+    </introduction>
+
+    <section>
+      <title>変更点</title>
+      <content>
+
+        <list class="bullet">
+          <listItem>
+            <para>ARM64 版インストーラー（MSI）に対応しました。</para>
+          </listItem>
+          <listItem>
+            <para>ビルド環境をモダン化（Visual Studio 2026、WiX Toolset v5、依存ライブラリの更新）し、対応 OS を Windows 10 / Windows 11 に更新しました（Windows 7 / 8.1 のサポートを終了）。</para>
+          </listItem>
+          <listItem>
+            <para>Microsoft Store 版のアプリ表示名を「EvMUTE」に統一しました。</para>
+          </listItem>
+          <listItem>
+            <para>Modern Standby および休止状態（S4）の電源通知検知を改善しました（ディスプレイ状態監視とサスペンド／復帰通知の併用および二重発火抑止）。</para>
+          </listItem>
+          <listItem>
+            <para>インストーラー版のスタートアップ登録を perMachine / perUser 共通で初回起動時の HKCU 登録へ統一し、アンインストール時にスタートアップ登録および設定レジストリを削除するよう変更しました。</para>
+          </listItem>
+          <listItem>
+            <para>マルチランゲージ MSI インストーラーで英語・日本語環境をまたぐメジャーアップグレード検知を修正しました。</para>
+          </listItem>
+          <listItem>
+            <para>寄付リンクを GitHub Sponsors、SNS リンクを x.com へ更新し、Microsoft Store 版のバージョン情報ダイアログでも寄付リンクと評価リンクを併記しました。</para>
+          </listItem>
+          <listItem>
+            <para>安定性・セキュリティ（DLL 検索パス制限）、Per-Monitor High DPI 対応、WinRT 初期化、HTML ヘルプ終了処理を改善しました。</para>
+          </listItem>
+        </list>
+
+      </content>
+    </section>
+
+    <relatedTopics>
+      <link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+    </relatedTopics>
+
+  </developerConceptualDocument>
+</topic>

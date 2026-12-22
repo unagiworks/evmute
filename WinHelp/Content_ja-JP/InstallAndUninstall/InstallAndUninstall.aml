@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="87574cc5-3dec-443b-88a2-ec4b752a9c71" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+    </introduction>
+
+    <section address="Section1">
+      <title>スタートアップ登録とアンインストール方法について</title>
+      <content>
+        <para>各種設定方法がインストーラー版と Microsoft Store 版で異なるため、それぞれの項目を参照してください。</para>
+          <list class="bullet">
+            <listItem>
+              <para>
+                <link xlink:href="57a6e7c8-275a-4d03-a151-d4dea78b3f19" />
+              </para>
+            </listItem>
+            <listItem>
+              <para>
+                <link xlink:href="eaff4c66-2243-464f-a7ef-76d81882003c" />
+              </para>
+            </listItem>
+  				</list>
+
+      </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

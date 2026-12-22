@@ -1,0 +1,18 @@
+# Store every file exactly as committed (no end-of-line conversion).
+# Line endings differ per file type (see AGENTS.md); keep them as they are.
+*           -text
+*.rc2       -text
+
+# Binary files: no diff or merge.
+*.[pP][nN][gG]       binary
+*.[bB][mM][pP]       binary
+*.[gG][iI][fF]       binary
+*.[iI][cC][oO]       binary
+*.[cC][hH][mM]       binary
+
+# GitHub language statistics (Linguist).
+# third_party/ is vendored by default; these two are maintained in this repository.
+third_party/ElverWixUtilities/**    linguist-vendored=false
+third_party/notificationicons/**    linguist-vendored=false
+# Help-file presentation styles from SHFB.
+WinHelp/styles/**                   linguist-vendored

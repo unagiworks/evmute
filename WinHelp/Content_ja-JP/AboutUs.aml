@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="6be17fa4-5436-426b-aafd-214a60879ce7" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+    </introduction>
+    <section address="Section1">
+      <title>開発者について</title>
+      <content>
+
+<definitionTable>
+  <definedTerm>UnagiWORKS
+  </definedTerm>
+  <definition><para>
+            <externalLink>
+            <linkText>
+              https://www.unagiworks.net
+            </linkText>
+              <linkAlternateText>https://www.unagiworks.net</linkAlternateText>
+              <linkUri>https://www.unagiworks.net</linkUri>
+            </externalLink>
+            </para><para>
+            <mediaLinkInline>
+            <image xlink:href="UnagiWORKS_LOGO" />
+          </mediaLinkInline>
+  </para></definition>
+  <definedTerm>EvMUTE</definedTerm>
+  <definition><para>
+          <externalLink>
+            <linkText>https://www.unagiworks.net/evmute/</linkText>
+            <linkAlternateText>https://www.unagiworks.net/evmute/</linkAlternateText>
+            <linkUri>https://www.unagiworks.net/evmute/</linkUri>
+          </externalLink>
+  </para></definition>
+  <definedTerm>Contact</definedTerm>
+  <definition>
+  <para>
+  Takamasa Imamura [UNAGI]
+        </para>
+          <para>
+            e-mail : 
+            <externalLink>
+              <linkText>unagi@unagiworks.net</linkText>
+              <linkAlternateText>unagi@unagiworks.net</linkAlternateText>
+              <linkUri>mailto:unagi@unagiworks.net</linkUri>
+            </externalLink>
+            <lineBreak />
+            X (Twitter) :
+            <externalLink>
+              <linkText>@unagix</linkText>
+              <linkAlternateText>@unagix</linkAlternateText>
+              <linkUri>https://x.com/unagix</linkUri>
+            </externalLink>
+    <mediaLink>
+      <image xlink:href="mybike2" />
+    </mediaLink>
+  </para></definition>
+</definitionTable>
+      </content>
+    </section>
+    <section address="Section2">
+      <title>Special Thanks</title>
+      <content>
+		<definitionTable>
+		  <definedTerm>Icon Designed by</definedTerm>
+		  <definition><para>Daisuke Ashizawa [@zealous_]</para></definition>
+		  <definedTerm>English translation reviewed by</definedTerm>
+		  <definition><para>Chelcia</para></definition>
+		</definitionTable>
+      </content>
+    </section>
+
+    <relatedTopics>
+      <link xlink:href="4e6d55c3-689f-49b7-aeb7-82ba88d3c33d" />
+    </relatedTopics>
+    
+  </developerConceptualDocument>
+</topic>

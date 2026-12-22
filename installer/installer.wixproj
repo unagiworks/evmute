@@ -1,0 +1,167 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <InstallerPlatform Condition="'$(Platform)' == 'ARM64'">arm64</InstallerPlatform>
+    <InstallerPlatform Condition="'$(Platform)' != 'ARM64'">$(Platform)</InstallerPlatform>
+    <OutputName>EvMUTE_$(InstallerPlatform)</OutputName>
+    <OutputType>Package</OutputType>
+    <Cultures>en-US;ja-JP</Cultures>
+    <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
+    <DefineConstants Condition="'$(Configuration)' == 'Debug'">Debug</DefineConstants>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EvMUTE\EvMUTE.vcxproj" />
+    <ProjectReference Include="..\third_party\ElverWixUtilities\ElverWixUtilities.vcxproj" />
+  </ItemGroup>
+
+  <!--The EmbeddedSatellites Task (include ffftp project) blocks is:
+    BSD 2-Clause License
+    Copyright (C) 1997-2010, Sota & cooperators.
+    Copyright (C) 2011-2016, FFFTP Project (Hiromichi Matsushima, Suguru Kawamoto, IWAMOTO Kouichi, vitamin0x, unarist, Asami, fortran90, tomo1192, Yuji Tanaka, Moriguchi Hirokazu, Fu-sen).
+    Copyright (c) 2018, KURATA Sayuri.
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice, this
+      list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+    FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+    DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+    SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+    OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    -->
+  <UsingTask TaskName="EmbeddedSatellites" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <TargetFile ParameterType="Microsoft.Build.Framework.ITaskItem" Required="true" />
+      <SatelliteFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Globalization" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Reflection" />
+      <Using Namespace="System.Runtime.InteropServices" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Func<object, string, object[], object> invoke = (obj, name, args) =>
+          obj.GetType().InvokeMember(name, BindingFlags.InvokeMethod, null, obj, args);
+        Func<object, string, object[], object> getProp = (obj, name, args) =>
+          obj.GetType().InvokeMember(name, BindingFlags.GetProperty, null, obj, args);
+        Action<object, string, object[]> setProp = (obj, name, args) =>
+          obj.GetType().InvokeMember(name, BindingFlags.SetProperty, null, obj, args);
+
+        var installer = Activator.CreateInstance(Type.GetTypeFromProgID("WindowsInstaller.Installer"));
+        var outputFile = TargetFile.GetMetadata("FullPath");
+        Log.LogMessage(MessageImportance.High, "target = {0}", outputFile);
+        var targetDatabase = invoke(installer, "OpenDatabase", new object[] { outputFile, 1 });
+        var view = invoke(targetDatabase, "OpenView", new object[] { "INSERT INTO _Storages (`Name`, `Data`) VALUES (?, ?)" });
+        var template = "";
+        foreach (var satelliteFile in SatelliteFiles) {
+          var msi = satelliteFile.GetMetadata("FullPath");
+          var mst = Path.ChangeExtension(msi, ".mst");
+          var lcid = CultureInfo.GetCultureInfo(satelliteFile.GetMetadata("Culture")).LCID.ToString();
+          Log.LogMessage(MessageImportance.High, "msi = {0}, mst = {1}, lcid = {2}", msi, mst, lcid);
+
+          var satelliteDatabase = invoke(installer, "OpenDatabase", new object[] { msi, 0 });
+          invoke(satelliteDatabase, "GenerateTransform", new object[] { targetDatabase, mst });
+          invoke(satelliteDatabase, "CreateTransformSummaryInfo", new object[] { targetDatabase, mst, 0, 0 });
+
+          var record = invoke(installer, "CreateRecord", new object[] { 2 });
+          setProp(record, "StringData", new object[] { 1, lcid });
+          invoke(record, "SetStream", new object[] { 2, mst });
+          invoke(view, "Execute", new object[] { record });
+
+          Marshal.FinalReleaseComObject(record);
+          Marshal.FinalReleaseComObject(satelliteDatabase);
+          template += "," + lcid;
+        }
+        var summaryInformation = getProp(targetDatabase, "SummaryInformation", new object[] { 1 });
+        var currentTemplate = (string)getProp(summaryInformation, "Property", new object[] { 7 });
+        setProp(summaryInformation, "Property", new object[] { 7, currentTemplate + template });
+        invoke(summaryInformation, "Persist", null);
+        invoke(view, "Close", null);
+        invoke(targetDatabase, "Commit", null);
+
+        Marshal.FinalReleaseComObject(summaryInformation);
+        Marshal.FinalReleaseComObject(view);
+        Marshal.FinalReleaseComObject(targetDatabase);
+        Marshal.FinalReleaseComObject(installer);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <UsingTask TaskName="GetMSIProductVersion" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <TargetFile ParameterType="Microsoft.Build.Framework.ITaskItem" Required="true" />
+      <FinalOutputName ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Reflection" />
+      <Using Namespace="System.Runtime.InteropServices" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Func<object, string, object[], object> invoke = (obj, name, args) =>
+          obj.GetType().InvokeMember(name, BindingFlags.InvokeMethod, null, obj, args);
+        Func<object, string, object[], object> getProp = (obj, name, args) =>
+          obj.GetType().InvokeMember(name, BindingFlags.GetProperty, null, obj, args);
+
+        var installer = Activator.CreateInstance(Type.GetTypeFromProgID("WindowsInstaller.Installer"));
+        var outputFile = TargetFile.GetMetadata("FullPath");
+        Log.LogMessage(MessageImportance.High, "target = {0}", outputFile);
+        var targetDatabase = invoke(installer, "OpenDatabase", new object[] { outputFile, 0 });
+        var qery = invoke(targetDatabase, "OpenView", new object[] { "SELECT * FROM Property WHERE Property='ProductVersion'" });
+        invoke(qery, "Execute", null);
+        var qrec = invoke(qery, "Fetch", null);
+        var productVersion = (string)getProp(qrec, "StringData", new object[] { 2 });
+        var productVersionSuffix = productVersion.Replace(".", "_");
+        invoke(qery, "Close", null);
+        Log.LogMessage(MessageImportance.High, "ProductVersion = {0}", productVersionSuffix);
+        FinalOutputName = productVersionSuffix;
+
+        Marshal.FinalReleaseComObject(qrec);
+        Marshal.FinalReleaseComObject(qery);
+        Marshal.FinalReleaseComObject(targetDatabase);
+        Marshal.FinalReleaseComObject(installer);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="BuildMultiLanguageMsi" AfterTargets="Build">
+    <PropertyGroup>
+      <DistDir>$(OutputPath)</DistDir>
+      <BaseMsi>$(DistDir)en-US\$(OutputName).msi</BaseMsi>
+    </PropertyGroup>
+    <GetMSIProductVersion TargetFile="$(BaseMsi)">
+      <Output PropertyName="FinalOutputName" TaskParameter="FinalOutputName" />
+    </GetMSIProductVersion>
+    <ItemGroup>
+      <SatelliteMsiFiles Include="$(DistDir)ja-JP\$(OutputName).msi">
+        <Culture>ja-JP</Culture>
+      </SatelliteMsiFiles>
+    </ItemGroup>
+    <PropertyGroup>
+      <MergedMsi>$(DistDir)$(OutputName)_SETUP_V$(FinalOutputName).msi</MergedMsi>
+    </PropertyGroup>
+    <Copy SourceFiles="$(BaseMsi)" DestinationFiles="$(MergedMsi)" />
+    <EmbeddedSatellites TargetFile="$(MergedMsi)" SatelliteFiles="@(SatelliteMsiFiles)" />
+  </Target>
+</Project>

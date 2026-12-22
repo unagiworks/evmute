@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<topic id="1793ef19-008d-48a4-b379-f1e12e9bb6e8" revisionNumber="1">
+  <developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+      <para>
+        Version 1.0.5.0 was released on <date>2026/12/19</date>.
+      </para>
+    </introduction>
+
+    <section>
+      <title>Changes in This Release</title>
+      <content>
+
+        <list class="bullet">
+          <listItem>
+            <para>Added ARM64 installer support (MSI).</para>
+          </listItem>
+          <listItem>
+            <para>Modernized build environment (Visual Studio 2026, WiX Toolset v5, updated dependencies) and updated minimum supported OS to Windows 10 / Windows 11 (Windows 7 / 8.1 support ended).</para>
+          </listItem>
+          <listItem>
+            <para>Unified the application display name in the Microsoft Store package to "EvMUTE".</para>
+          </listItem>
+          <listItem>
+            <para>Improved Modern Standby and Hibernate (S4) power notification handling using display state and suspend/resume notifications together.</para>
+          </listItem>
+          <listItem>
+            <para>Unified MSI startup registration to per-user (HKCU) on first launch and added cleanup of startup and user settings registry entries on uninstall.</para>
+          </listItem>
+          <listItem>
+            <para>Fixed multi-language MSI major upgrade detection across English and Japanese installations.</para>
+          </listItem>
+          <listItem>
+            <para>Updated donation links to GitHub Sponsors and social links to x.com; displayed both donation and Store rating links in the Microsoft Store version About dialog.</para>
+          </listItem>
+          <listItem>
+            <para>Improved stability, security (DLL search path hardening), Per-Monitor High DPI support, WinRT initialization, and HTML Help shutdown handling.</para>
+          </listItem>
+        </list>
+
+      </content>
+    </section>
+
+    <relatedTopics>
+      <link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+    </relatedTopics>
+
+  </developerConceptualDocument>
+</topic>

@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Topics>
+  <Topic id="d42186ac-fa3a-4caf-95cf-441d5a24de59" visible="True" isDefault="true" title="About EvMUTE">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="Welcome" />
+    </HelpKeywords>
+  </Topic>
+  <Topic id="c883e95a-9db0-47b6-aca7-a623ed49a986" visible="True" title="Usage">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="Usage" />
+    </HelpKeywords>
+  </Topic>
+  <Topic id="87574cc5-3dec-443b-88a2-ec4b752a9c71" visible="True" isExpanded="true" title="Automatically Startup and UnInstall">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="Startup and UnInstall" />
+    </HelpKeywords>
+    <Topic id="57a6e7c8-275a-4d03-a151-d4dea78b3f19" visible="True" title="For the installer version">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="Startup and UnInstall, for the Installer" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="eaff4c66-2243-464f-a7ef-76d81882003c" visible="True" title="For the Microsoft Store version">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="Startup and UnInstall, for the Microsoft Store edition" />
+      </HelpKeywords>
+    </Topic>
+  </Topic>
+  <Topic id="827b106a-3949-41e4-a432-dbecdca1df47" visible="True" isExpanded="true" title="Version History">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="version, history" />
+    </HelpKeywords>
+    <Topic id="ebdff348-e5d5-43d1-9759-395da4b0e54b" visible="True" title="Version 1.0.0.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.0.0" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="9E04FF3B-265E-4726-8715-2F3C96268466" visible="True" title="Version 1.0.1.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.1.0" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="67B1888A-B5B6-40D8-A694-5AAF0CA5211F" visible="True" title="Version 1.0.2.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.2.0" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="025973a9-bb50-49ca-b404-3aff73d04114" visible="True" title="Version 1.0.3.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.3.0" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="66b58967-0d87-4df5-974f-e47d88e8bc44" visible="True" title="Version 1.0.4.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.4.0" />
+      </HelpKeywords>
+    </Topic>
+    <Topic id="1793ef19-008d-48a4-b379-f1e12e9bb6e8" visible="True" isSelected="true" title="Version 1.0.5.0">
+      <HelpKeywords>
+        <HelpKeyword index="K" term="version, 1.0.5.0" />
+      </HelpKeywords>
+    </Topic>
+  </Topic>
+  <Topic id="5a2be5d6-b99f-45e8-9af6-3f985f3686be" visible="True" title="Supported Operating Systems">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="System requirements" />
+    </HelpKeywords>
+  </Topic>
+  <Topic id="956dd623-cd92-42e9-91c6-536f2f1b5c05" visible="True" title="Licenses">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="License" />
+    </HelpKeywords>
+  </Topic>
+  <Topic id="6be17fa4-5436-426b-aafd-214a60879ce7" visible="True" title="About Us">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="About Us" />
+    </HelpKeywords>
+  </Topic>
+  <Topic id="4e6d55c3-689f-49b7-aeb7-82ba88d3c33d" visible="True" title="Donate">
+    <HelpKeywords>
+      <HelpKeyword index="K" term="Donate" />
+    </HelpKeywords>
+  </Topic>
+</Topics>

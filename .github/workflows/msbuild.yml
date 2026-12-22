@@ -1,0 +1,255 @@
+name: MSBuild
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+env:
+  SOLUTION_FILE_PATH: EvMUTE.sln
+  BUILD_CONFIGURATION: Release
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Restore NuGet packages
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /t:Restore /p:RestorePackagesConfig=true /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="x64"
+
+      - name: Build Debug (x64)
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration=Debug /p:Platform="x64" /t:EvMUTE:Rebuild
+
+      - name: Build DesktopBridge (x64)
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration="DesktopBridge Release" /p:Platform="x64" /t:EvMUTE:Rebuild
+
+      - name: Configure Store package parameters
+        id: msix_config
+        shell: pwsh
+        env:
+          MSIX_PFX_BASE64: ${{ secrets.MSIX_PFX_BASE64 }}
+          MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+          MSIX_CERT_THUMBPRINT: ${{ secrets.MSIX_CERT_THUMBPRINT }}
+          MSIX_PACKAGE_IDENTITY_NAME: ${{ secrets.MSIX_PACKAGE_IDENTITY_NAME }}
+          MSIX_PACKAGE_PUBLISHER: ${{ secrets.MSIX_PACKAGE_PUBLISHER }}
+          MSIX_TIMESTAMP_URL: ${{ secrets.MSIX_TIMESTAMP_URL }}
+        run: |
+          $manifestPath = "EvMUTEStorePackage/Package.appxmanifest"
+          [xml]$manifest = Get-Content -LiteralPath $manifestPath -Encoding UTF8
+          $identityUpdated = $false
+          if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PACKAGE_IDENTITY_NAME)) {
+            $manifest.Package.Identity.Name = $env:MSIX_PACKAGE_IDENTITY_NAME
+            $identityUpdated = $true
+          }
+          if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PACKAGE_PUBLISHER)) {
+            $manifest.Package.Identity.Publisher = $env:MSIX_PACKAGE_PUBLISHER
+            $identityUpdated = $true
+          }
+          if ($identityUpdated) {
+            # Keep `git describe --dirty` clean so later builds are stamped as "-release" (same approach as EvMUTE/version.h).
+            git update-index --assume-unchanged $manifestPath
+            if ($LASTEXITCODE -ne 0) {
+              throw "git update-index failed with exit code $LASTEXITCODE"
+            }
+            $manifest.Save((Resolve-Path -LiteralPath $manifestPath).Path)
+            Write-Host "Updated Package.appxmanifest Identity from secrets."
+          }
+
+          $version = $manifest.Package.Identity.Version
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+          if (-not [string]::IsNullOrWhiteSpace($env:MSIX_PFX_BASE64)) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP "evmute_msix_signing.pfx"
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:MSIX_PFX_BASE64))
+            $thumbprint = $env:MSIX_CERT_THUMBPRINT
+            if ([string]::IsNullOrWhiteSpace($thumbprint)) {
+              $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2(
+                $pfxPath,
+                $env:MSIX_PFX_PASSWORD,
+                [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable
+              )
+              $thumbprint = $cert.Thumbprint
+            }
+            $timestampUrl = if ([string]::IsNullOrWhiteSpace($env:MSIX_TIMESTAMP_URL)) {
+              "http://timestamp.digicert.com"
+            } else {
+              $env:MSIX_TIMESTAMP_URL
+            }
+            "signing_enabled=true" >> $env:GITHUB_OUTPUT
+            "pfx_path=$pfxPath" >> $env:GITHUB_OUTPUT
+            "thumbprint=$thumbprint" >> $env:GITHUB_OUTPUT
+            "timestamp_url=$timestampUrl" >> $env:GITHUB_OUTPUT
+            Write-Host "MSIX signing enabled (thumbprint: $thumbprint)."
+          } else {
+            "signing_enabled=false" >> $env:GITHUB_OUTPUT
+            "pfx_path=" >> $env:GITHUB_OUTPUT
+            "thumbprint=" >> $env:GITHUB_OUTPUT
+            "timestamp_url=" >> $env:GITHUB_OUTPUT
+            Write-Host "MSIX_PFX_BASE64 not set; building unsigned Store package."
+          }
+
+      - name: Build Store MSIX packages (x86 / x64 / ARM64)
+        shell: pwsh
+        env:
+          MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+          SIGNING_ENABLED: ${{ steps.msix_config.outputs.signing_enabled }}
+          PFX_PATH: ${{ steps.msix_config.outputs.pfx_path }}
+          THUMBPRINT: ${{ steps.msix_config.outputs.thumbprint }}
+        run: |
+          $commonArgs = @(
+            $env:SOLUTION_FILE_PATH,
+            "/m",
+            "/p:Configuration=DesktopBridge Release",
+            "/p:AppxBundle=Never",
+            "/p:UapAppxPackageBuildMode=StoreUpload",
+            "/t:EvMUTEStorePackage"
+          )
+          if ($env:SIGNING_ENABLED -eq "true") {
+            $commonArgs += "/p:AppxPackageSigningEnabled=true"
+            $commonArgs += "/p:PackageCertificateKeyFile=$($env:PFX_PATH)"
+            $commonArgs += "/p:PackageCertificatePassword=$($env:MSIX_PFX_PASSWORD)"
+            $commonArgs += "/p:PackageCertificateThumbprint=$($env:THUMBPRINT)"
+          } else {
+            $commonArgs += "/p:AppxPackageSigningEnabled=false"
+            $commonArgs += "/p:PackageCertificateThumbprint="
+          }
+          foreach ($platform in @("x86", "x64", "ARM64")) {
+            Write-Host "::group::Build Store MSIX ($platform)"
+            & msbuild @commonArgs "/p:Platform=$platform"
+            if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+            }
+            Write-Host "::endgroup::"
+          }
+
+      - name: Create Store MSIX bundle (.msixupload)
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.msix_config.outputs.version }}
+          SIGNING_ENABLED: ${{ steps.msix_config.outputs.signing_enabled }}
+          PFX_PATH: ${{ steps.msix_config.outputs.pfx_path }}
+          MSIX_PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+          TIMESTAMP_URL: ${{ steps.msix_config.outputs.timestamp_url }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+          $appPackagesDir = "EvMUTEStorePackage/AppPackages"
+          $outDir = Join-Path $env:RUNNER_TEMP "msix_bundle_out"
+          $msixDir = Join-Path $outDir "msix"
+          $uploadDir = Join-Path $outDir "upload"
+          New-Item -ItemType Directory -Force -Path $msixDir, $uploadDir | Out-Null
+
+          foreach ($arch in @("x86", "x64", "ARM64")) {
+            $uploadPkg = Join-Path $appPackagesDir "EvMUTEStorePackage_$($env:VERSION)_$($arch).msixupload"
+            if (-not (Test-Path -LiteralPath $uploadPkg)) {
+              throw "Expected package not found: $uploadPkg"
+            }
+            $tmpExtract = Join-Path $outDir "extract_$arch"
+            [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $uploadPkg).Path, $tmpExtract)
+            Get-ChildItem -LiteralPath $tmpExtract -Filter "*.msix" | Copy-Item -Destination $msixDir
+            Get-ChildItem -LiteralPath $tmpExtract -Filter "*.appxsym" | Copy-Item -Destination $uploadDir
+          }
+
+          $sdkBin = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Directory |
+            Where-Object { Test-Path (Join-Path $_.FullName "x64\makeappx.exe") } |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+          if (-not $sdkBin) {
+            throw "Windows SDK makeappx.exe not found."
+          }
+          $makeAppx = Join-Path $sdkBin.FullName "x64\makeappx.exe"
+          $signTool = Join-Path $sdkBin.FullName "x64\signtool.exe"
+
+          $bundleName = "EvMUTEStorePackage_$($env:VERSION)_x86_x64_arm64.msixbundle"
+          $bundlePath = Join-Path $uploadDir $bundleName
+          & $makeAppx bundle /o /bv $env:VERSION /d $msixDir /p $bundlePath
+          if ($LASTEXITCODE -ne 0) {
+            throw "makeappx bundle failed with exit code $LASTEXITCODE"
+          }
+
+          if ($env:SIGNING_ENABLED -eq "true") {
+            & $signTool sign /fd SHA256 /tr $env:TIMESTAMP_URL /td SHA256 /f $env:PFX_PATH /p $env:MSIX_PFX_PASSWORD $bundlePath
+            if ($LASTEXITCODE -ne 0) {
+              throw "signtool failed with exit code $LASTEXITCODE"
+            }
+          }
+
+          $finalBundleCopy = Join-Path $appPackagesDir $bundleName
+          Copy-Item -LiteralPath $bundlePath -Destination $finalBundleCopy -Force
+
+          $finalUploadPath = Join-Path $appPackagesDir "EvMUTEStorePackage_$($env:VERSION)_x86_x64_arm64_bundle.msixupload"
+          if (Test-Path -LiteralPath $finalUploadPath) {
+            Remove-Item -LiteralPath $finalUploadPath -Force
+          }
+          [System.IO.Compression.ZipFile]::CreateFromDirectory($uploadDir, (Join-Path (Resolve-Path -LiteralPath $appPackagesDir).Path "EvMUTEStorePackage_$($env:VERSION)_x86_x64_arm64_bundle.msixupload"))
+          Write-Host "Created $finalUploadPath"
+
+      - name: Cleanup signing certificate
+        if: always() && steps.msix_config.outputs.pfx_path != ''
+        shell: pwsh
+        env:
+          PFX_PATH: ${{ steps.msix_config.outputs.pfx_path }}
+        run: |
+          if (Test-Path -LiteralPath $env:PFX_PATH) {
+            Remove-Item -LiteralPath $env:PFX_PATH -Force
+          }
+
+      - name: Build Installer (x64)
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="x64" /t:installer:Rebuild
+
+      - name: Build Installer (x86)
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="x86" /t:installer:Rebuild
+
+      - name: Build Installer (ARM64)
+        run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="ARM64" /t:installer:Rebuild
+
+      - name: Upload Installer MSI Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: EvMUTE_Installer
+          path: installer/bin/*/Release/*_SETUP_*.msi
+
+      - name: Upload Store MSIX Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: EvMUTE_Store_MSIX
+          path: |
+            EvMUTEStorePackage/AppPackages/*_bundle.msixupload
+            EvMUTEStorePackage/AppPackages/*_x86_x64_arm64.msixbundle
+
+      - name: Create draft GitHub Release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $assets = @(Get-ChildItem -Path "installer/bin/*/Release/*_SETUP_*.msi" | ForEach-Object { $_.FullName })
+          if ($assets.Count -eq 0) {
+            throw "No installer MSI files found."
+          }
+
+          gh release view $env:TAG_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $($env:TAG_NAME) already exists; uploading assets with --clobber."
+            gh release upload $env:TAG_NAME @assets --clobber
+          } else {
+            gh release create $env:TAG_NAME @assets --draft --verify-tag --title $env:TAG_NAME --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) {
+            throw "gh release failed with exit code $LASTEXITCODE"
+          }

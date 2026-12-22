@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="57a6e7c8-275a-4d03-a151-d4dea78b3f19" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>インストーラー版の場合</para>
+    </introduction>
+
+    <section address="Section1">
+      <title>スタートアップ登録について</title>
+      <content>
+        <para>
+          プログラムを起動すると、タスクトレイアイコンに常駐し、次回の PC 起動時から自動的に EvMUTE が起動するように設定されます。
+        </para>
+        <para>
+          タスクトレイアイコンを右クリックし、メニューから「終了」を選択すると、スタートアップ登録は解除され次回起動時から自動的に起動する事はなくなります。
+        </para>
+        <para>
+          再び自動起動させる場合は、スタートメニューから EvMUTE を起動してください。
+        </para>
+      </content>
+    </section>
+    <section address="Section2">
+      <title>アンインストール方法について</title>
+      <content>
+        <para>アンインストールするには、Windows の「設定」→「アプリ」→「インストールされているアプリ」から EvMUTE を選択するか、コントロールパネルの "プログラムと機能" の一覧から EvMUTE の項目をダブルクリックしてください。</para>
+        <para>アンインストールを実行すると、現在のユーザーのスタートアップ登録および保存された設定もあわせて削除されます。</para>
+        <mediaLink>
+          <image xlink:href="uninstall_apps_JP" placement="near" />
+        </mediaLink>
+      </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

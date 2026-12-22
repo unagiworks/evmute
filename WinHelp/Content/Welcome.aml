@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<topic id="d42186ac-fa3a-4caf-95cf-441d5a24de59" revisionNumber="1">
+	<developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+			<para>
+        EvMUTE is a tool to prevent unexpected sound output that occurs immediately after PC startup.
+      </para>
+    </introduction>
+
+    <section>
+			<title>Features</title>
+			<content>
+        <mediaLink>
+          <image xlink:href="EvMUTELogo" placement="near" />
+        </mediaLink>
+        <para>EvMUTE is a resident application that automatically changes the sound function to mute mode when you try to close or quit your computer.</para>
+          <para>
+            Next time you tried to use a personal computer, the sound function is always in the mute mode. It prevents accidents that generate unintended sound output
+          </para>
+          <para>
+            By using this application, you can start using the PC with confidence during a quiet conference, public places, night when the family has slept, etc.
+          </para>
+          <para>If you want to stop mute mode, you need to click on the task tray icon of EvMUTE or use the standard sound function for making sounds.</para>
+
+
+			</content>
+		</section>
+    <relatedTopics>
+      <link xlink:href="c883e95a-9db0-47b6-aca7-a623ed49a986" />
+      <link xlink:href="87574cc5-3dec-443b-88a2-ec4b752a9c71" />
+      <link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+      <link xlink:href="5a2be5d6-b99f-45e8-9af6-3f985f3686be" />
+      <link xlink:href="956dd623-cd92-42e9-91c6-536f2f1b5c05" />
+      <link xlink:href="6be17fa4-5436-426b-aafd-214a60879ce7" />
+      <link xlink:href="4e6d55c3-689f-49b7-aeb7-82ba88d3c33d" />
+    </relatedTopics>
+	</developerConceptualDocument>
+</topic>

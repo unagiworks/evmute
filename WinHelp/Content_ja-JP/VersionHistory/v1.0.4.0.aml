@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="66b58967-0d87-4df5-974f-e47d88e8bc44" revisionNumber="1">
+  <developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <introduction>
+      <para>
+        Version 1.0.4.0 was released on <date>2021/01/16</date>.
+      </para>
+    </introduction>
+
+    <section>
+      <title>変更点</title>
+      <content>
+
+        <list class="bullet">
+          <listItem>
+            <para>Windows on ARM64対応(Microsoft Store版のみ)</para>
+          </listItem>
+
+        </list>
+
+      </content>
+    </section>
+
+    <relatedTopics>
+      <link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+    </relatedTopics>
+
+  </developerConceptualDocument>
+</topic>

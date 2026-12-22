@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="eaff4c66-2243-464f-a7ef-76d81882003c" revisionNumber="1">
+  <developerConceptualDocument
+    xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <introduction>
+      <para>For the Microsoft Store version</para>
+    </introduction>
+
+    <section address="Section1">
+      <title>Running on start up</title>
+      <content>
+        <para>If you install EvMUTE from the Microsoft Store, it will be set to run automatically from the next time you turn on your pc.</para>
+        <para>To disable automatic startup, please set the EvMUTE switch found in Windows Settings -> Apps -> "Startup" to off.</para>
+        <mediaLink>
+          <image xlink:href="StartupApps_US" placement="near" />
+        </mediaLink>
+      </content>
+    </section>
+    <section address="Section2">
+      <title>How to Uninstall</title>
+        <content>
+          <para>From the program list found in Windows Settings -> Apps -> "Apps &amp; features", please click the "Uninstall" button for EvMUTE.</para>
+          <mediaLink>
+            <image xlink:href="appandfeatures_US" placement="near" />
+          </mediaLink>
+        </content>
+    </section>
+
+    <relatedTopics>
+    </relatedTopics>
+  </developerConceptualDocument>
+</topic>

@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (c) Microsoft Corporation.  All rights reserved.
+  Revised by admin@softark.net with a help from the administrator of
+    http://cml.s10.xrea.com on 2010-02-27.
+  You may freely use and/or revise this document at your own risk.
+-->
+<WixLocalization Culture="ja-jp" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="WixUIBack" Value="戻る(&amp;B)" Overridable="yes" />
+  <String Id="WixUINext" Value="次へ(&amp;N)" Overridable="yes" />
+  <String Id="WixUICancel" Value="キャンセル" Overridable="yes" />
+  <String Id="WixUIFinish" Value="終了(&amp;F)" Overridable="yes" />
+  <String Id="WixUIRetry" Value="再試行(&amp;R)" Overridable="yes" />
+  <String Id="WixUIIgnore" Value="無視(&amp;I)" Overridable="yes" />
+  <String Id="WixUIYes" Value="はい(&amp;Y)" Overridable="yes" />
+  <String Id="WixUINo" Value="いいえ(&amp;N)" Overridable="yes" />
+  <String Id="WixUIOK" Value="OK" Overridable="yes" />
+  <String Id="WixUIPrint" Value="印刷(&amp;P)" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}[ProductName] のソフトウェア使用許諾契約書をお読みください。" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgLicenseAcceptedCheckBox" Value="ソフトウェア使用許諾契約書に同意します(&amp;A)" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgDescriptionPerMachine" Value="［インストール］をクリックすると、すべてのユーザー用に、既定のオプションで製品をインストールします。オプションを変更するには、［詳細］をクリックしてください。" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgDescriptionPerUser" Value="［インストール］をクリックすると、あなたのアカウント用に、既定のオプションで製品をインストールします。オプションを変更するには、［詳細］をクリックしてください。" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgInstall" Value="インストール(&amp;I)" Overridable="yes" />
+  <String Id="AdvancedWelcomeEulaDlgAdvanced" Value="詳細(&amp;D)" Overridable="yes" />
+  <String Id="Advanced_Font_Normal_Size" Value="8" Overridable="yes" />
+  <String Id="Advanced_Font_Bigger_Size" Value="12" Overridable="yes" />
+  <String Id="Advanced_Font_Title_Size" Value="9" Overridable="yes" />
+  <String Id="Advanced_Font_Emphasized_Size" Value="8" Overridable="yes" />
+  <String Id="Advanced_Font_FaceName" Value="Meiryo UI" Overridable="yes" />
+  <String Id="BrowseDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="BrowseDlgComboLabel" Value="場所(&amp;L):" Overridable="yes" />
+  <String Id="BrowseDlgWixUI_Bmp_Up" Value="WixUI_Bmp_Up" Overridable="yes" />
+  <String Id="BrowseDlgWixUI_Bmp_UpTooltip" Value="ひとつ上のフォルダーへ移動" Overridable="yes" />
+  <String Id="BrowseDlgNewFolder" Value="WixUI_Bmp_New" Overridable="yes" />
+  <String Id="BrowseDlgNewFolderTooltip" Value="フォルダーの新規作成" Overridable="yes" />
+  <String Id="BrowseDlgPathLabel" Value="フォルダー名(&amp;F):" Overridable="yes" />
+  <String Id="BrowseDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="BrowseDlgDescription" Value="インストール先フォルダーを参照してください。" Overridable="yes" />
+  <String Id="BrowseDlgTitle" Value="{\WixUI_Font_Title}インストール先フォルダーの変更" Overridable="yes" />
+  <String Id="CancelDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="CancelDlgText" Value="[ProductName] のセットアップをキャンセルしますか?" Overridable="yes" />
+  <String Id="CancelDlgIcon" Value="WixUI_Ico_Info" Overridable="yes" />
+  <String Id="CancelDlgIconTooltip" Value="情報アイコン" Overridable="yes" />
+  <String Id="CustomizeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="CustomizeDlgTree" Value="選択項目のツリー" Overridable="yes" />
+  <String Id="CustomizeDlgBrowse" Value="参照(&amp;R)..." Overridable="yes" />
+  <String Id="CustomizeDlgReset" Value="リセット(&amp;S)" Overridable="yes" />
+  <String Id="CustomizeDlgDiskCost" Value="ディスク領域(&amp;U)" Overridable="yes" />
+  <String Id="CustomizeDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="CustomizeDlgText" Value="下のアイコンをクリックして、機能のインストール方法を変更してください。" Overridable="yes" />
+  <String Id="CustomizeDlgDescription" Value="機能のインストール方法を選択してください。" Overridable="yes" />
+  <String Id="CustomizeDlgTitle" Value="{\WixUI_Font_Title}カスタム セットアップ" Overridable="yes" />
+  <String Id="CustomizeDlgItemDescription" Value="CustomizeDlgItemDescription-CustomizeDlgItemDescription" Overridable="yes" />
+  <String Id="CustomizeDlgItemSize" Value="CustomizeDlgItemSize-CustomizeDlgItemSize" Overridable="yes" />
+  <String Id="CustomizeDlgLocation" Value="CustomizeDlgLocation-CustomizeDlgLocation" Overridable="yes" />
+  <String Id="CustomizeDlgLocationLabel" Value="場所:" Overridable="yes" />
+  <String Id="DiskCostDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="DiskCostDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="DiskCostDlgText" Value="反転表示されたボリュームがある場合、そのボリュームには選択された機能をインストールするために必要なディスク領域がありません。反転表示されたボリュームからいくつかファイルを削除するか、インストールする機能を少なくするか、または別のインストール先を選択してください。" Overridable="yes" />
+  <String Id="DiskCostDlgDescription" Value="選択した機能をインストールするために必要なディスク領域です。" Overridable="yes" />
+  <String Id="DiskCostDlgTitle" Value="{\WixUI_Font_Title}必要なディスク領域" Overridable="yes" />
+  <String Id="DiskCostDlgVolumeList" Value="{70}{70}{60}{60}{60}" Overridable="yes" />
+  <String Id="ErrorDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="ErrorDlgErrorText" Value="情報テキスト" Overridable="yes" />
+  <String Id="ErrorDlgErrorIcon" Value="WixUI_Ico_Info" Overridable="yes" />
+  <String Id="ErrorDlgErrorIconTooltip" Value="情報アイコン" Overridable="yes" />
+  <String Id="ExitDialog_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="ExitDialogBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="ExitDialogDescription" Value="［終了］をクリックして、セットアップ ウィザードを終了してください。" Overridable="yes" />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードが完了しました。" Overridable="yes" />
+  <String Id="FatalError_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="FatalErrorBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="FatalErrorTitle" Value="{\WixUI_Font_Bigger}インストールを完了する前に [ProductName] のセットアップ ウィザードが終了しました。" Overridable="yes" />
+  <String Id="FatalErrorDescription1" Value="エラーによって、[ProductName] のセットアップ ウィザードはインストール完了前に終了しました。システムの状態は変更されていません。改めてインストールする場合は、再度セットアップ ウィザードを実行してください。" Overridable="yes" />
+  <String Id="FatalErrorDescription2" Value="［終了］をクリックして、セットアップ ウィザードを終了してください。" Overridable="yes" />
+  <String Id="FeaturesDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="FeaturesDlgTree" Value="製品の機能" Overridable="yes" />
+  <String Id="FeaturesDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="FeaturesDlgDescription" Value="機能のインストール方法を選択してください。" Overridable="yes" />
+  <String Id="FeaturesDlgTitle" Value="{\WixUI_Font_Title}製品の機能" Overridable="yes" />
+  <String Id="FeaturesDlgItemDescription" Value="FeaturesDlgItemDescription" Overridable="yes" />
+  <String Id="FeaturesDlgItemSize" Value="FeaturesDlgItemSize" Overridable="yes" />
+  <String Id="FeaturesDlgInstall" Value="インストール(&amp;I)" Overridable="yes" />
+  <String Id="FeaturesDlgChange" Value="変更(&amp;C)" Overridable="yes" />
+  <String Id="FilesInUse_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="FilesInUseExit" Value="終了(&amp;X)" Overridable="yes" />
+  <String Id="FilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="FilesInUseText" Value="次のプログラムが、セットアップで更新する必要のあるファイルを使用しています。インストールを続行する場合は、一覧に表示されたプログラムを閉じてから、［再試行(&amp;R)］をクリックしてください。インストールをキャンセルする場合は、［終了］をクリックしてください。" Overridable="yes" />
+  <String Id="FilesInUseDescription" Value="更新する必要のあるファイルが現在使用されています。" Overridable="yes" />
+  <String Id="FilesInUseTitle" Value="{\WixUI_Font_Title}使用中のファイル" Overridable="yes" />
+  <String Id="InstallDirDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="InstallDirDlgChange" Value="変更(&amp;C)..." Overridable="yes" />
+  <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}インストール先フォルダー" Overridable="yes" />
+  <String Id="InstallDirDlgDescription" Value="［次へ］をクリックして既定のフォルダーにインストールするか、［変更］をクリックして別のインストール先を選択してください。" Overridable="yes" />
+  <String Id="InstallDirDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="InstallDirDlgFolderLabel" Value="[ProductName] のインストール先:" Overridable="yes" />
+  <String Id="InstallScopeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="InstallScopeDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="InstallScopeDlgDescription" Value="インストールの種類とインストール先フォルダーを選択してください。" Overridable="yes" />
+  <String Id="InstallScopeDlgTitle" Value="{\WixUI_Font_Title}インストールの種類" Overridable="yes" />
+  <String Id="InstallScopeDlgPerUser" Value="{\WixUI_Font_Emphasized}あなたのユーザー アカウント ([LogonUser]) だけにインストール(&amp;F)" Overridable="yes" />
+  <String Id="InstallScopeDlgPerUserDescription" Value="[ProductName] はユーザーごとのフォルダーにインストールされ、あなたのユーザー アカウントでのみ利用可能となります。ローカル管理者特権は必要ありません。" Overridable="yes" />
+  <String Id="InstallScopeDlgNoPerUserDescription" Value="[ProductName] はユーザーごとのインストールをサポートしていません。" Overridable="yes" />
+  <String Id="InstallScopeDlgPerMachine" Value="{\WixUI_Font_Emphasized}このコンピューターのすべてのユーザーにインストール(&amp;C)" Overridable="yes" />
+  <String Id="InstallScopeDlgPerMachineDescription" Value="[ProductName] はコンピューターごとのフォルダーにインストールされ、すべてのユーザーが利用可能です。既定のインストール先フォルダーは変更できます。ローカル管理者特権が必要です。" Overridable="yes" />
+  <String Id="InstallScopeDlgFolderLabel" Value="インストール先フォルダー(&amp;F):" Overridable="yes" />
+  <String Id="InstallScopeDlgChange" Value="変更(&amp;C)..." Overridable="yes" />
+  <String Id="InvalidDirDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="InvalidDirDlgText" Value="インストール先フォルダーは、ローカル ハード ドライブ上にある必要があります。" Overridable="yes" />
+  <String Id="InvalidDirDlgIcon" Value="WixUI_Ico_Info" Overridable="yes" />
+  <String Id="InvalidDirDlgIconTooltip" Value="Information icon" Overridable="yes" />
+  <String Id="LicenseAgreementDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="LicenseAgreementDlgLicenseAcceptedCheckBox" Value="ソフトウェア使用許諾契約書に同意します(&amp;A)" Overridable="yes" />
+  <String Id="LicenseAgreementDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="LicenseAgreementDlgDescription" Value="次の使用許諾契約書を注意深くお読みください。" Overridable="yes" />
+  <String Id="LicenseAgreementDlgTitle" Value="{\WixUI_Font_Title}使用許諾契約書" Overridable="yes" />
+  <String Id="MaintenanceTypeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgChangeButton" Value="変更(&amp;C)" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgChangeButtonTooltip" Value="インストールの変更" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRepairButton" Value="修復(&amp;P)" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRepairButtonTooltip" Value="インストールの修復" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRemoveButton" Value="削除(&amp;R)" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRemoveButtonTooltip" Value="インストールの削除" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgDescription" Value="実行する操作を選択してください。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}インストールを変更、修復または削除します" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgChangeText" Value="機能のインストール方法を変更できます。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgChangeDisabledText" Value="[ProductName] には個別に選択可能な機能はありません。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRemoveText" Value="[ProductName] をコンピューターから削除します。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRemoveDisabledText" Value="[ProductName] は削除できません。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRepairText" Value="現在のインストールに存在するエラーを修復します。不足したファイルや壊れたファイル、ショートカット、およびレジストリ エントリを回復して修復します。" Overridable="yes" />
+  <String Id="MaintenanceTypeDlgRepairDisabledText" Value="[ProductName] は修復できません。" Overridable="yes" />
+  <String Id="MaintenanceWelcomeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="MaintenanceWelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="このセットアップ ウィザードによって [ProductName] のインストールの変更、修復、または削除が出来ます。続行する場合は［次へ］を、セットアップ ウィザードを終了する場合は［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードへようこそ。" Overridable="yes" />
+  <String Id="MsiRMFilesInUse_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="MsiRMFilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="MsiRMFilesInUseText" Value="次のプログラムが、セットアップで更新する必要のあるファイルを使用しています。セットアップ ウィザードがそのプログラムの終了と再開を試みることも出来ますが、プログラムを起動したままにすることも出来ます。" Overridable="yes" />
+  <String Id="MsiRMFilesInUseDescription" Value="更新する必要のあるファイルが現在使用されています。" Overridable="yes" />
+  <String Id="MsiRMFilesInUseTitle" Value="{\WixUI_Font_Title}使用中のファイル" Overridable="yes" />
+  <String Id="MsiRMFilesInUseUseRM" Value="プログラムの終了と再開を試みる(&amp;C)。" Overridable="yes" />
+  <String Id="MsiRMFilesInUseDontUseRM" Value="プログラムを終了しない(&amp;D)。 Windows の再起動が必要になります。" Overridable="yes" />
+  <String Id="OutOfDiskDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="OutOfDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="OutOfDiskDlgText" Value="反転表示されたボリュームには、現在選択されている機能をインストールするために必要なディスク領域がありません。反転表示されたボリュームからいくつかファイルを削除するか、インストールする機能を少なくするか、または別のインストール先を選択してください。" Overridable="yes" />
+  <String Id="OutOfDiskDlgDescription" Value="インストールに必要なディスク領域が使用可能なディスク領域を超えています。" Overridable="yes" />
+  <String Id="OutOfDiskDlgTitle" Value="{\WixUI_Font_Title}ディスク領域不足" Overridable="yes" />
+  <String Id="OutOfDiskDlgVolumeList" Value="{70}{70}{60}{60}{60}" Overridable="yes" />
+  <String Id="OutOfRbDiskDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgText" Value="反転表示されたボリュームには、現在選択されている機能をインストールするために必要なディスク領域がありません。反転表示されたボリュームからいくつかファイルを削除するか、インストールする機能を少なくするか、または別のインストール先を選択してください。" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgDescription" Value="インストールに必要なディスク領域が使用可能なディスク領域を超えています。" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgTitle" Value="{\WixUI_Font_Title}ディスク領域不足" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgVolumeList" Value="{70}{70}{60}{60}{60}" Overridable="yes" />
+  <String Id="OutOfRbDiskDlgText2" Value="セットアップのロールバック機能を使用不可能にすることができます。ただしロールバックを無効にすると、インストールが何らかの原因で中止された場合にコンピューターを元の状態に復元できなくなります。ロールバックを無効にするには ［はい］ をクリックしてください。" Overridable="yes" />
+  <String Id="PrepareDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="PrepareDlgBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="PrepareDlgDescription" Value="セットアップ ウィザードがインストールの準備をしています。しばらくお待ちください。" Overridable="yes" />
+  <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードへようこそ。" Overridable="yes" />
+  <String Id="ProgressDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="ProgressDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="ProgressDlgTextInstalling" Value="セットアップ ウィザードが [ProductName] をインストールする間、しばらくお待ちください。" Overridable="yes" />
+  <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}[ProductName] をインストールしています" Overridable="yes" />
+  <String Id="ProgressDlgTextChanging" Value="セットアップ ウィザードが [ProductName] を変更する間、しばらくお待ちください。" Overridable="yes" />
+  <String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}[ProductName] を変更しています" Overridable="yes" />
+  <String Id="ProgressDlgTextRepairing" Value="セットアップ ウィザードが [ProductName] を修復する間、しばらくお待ちください。" Overridable="yes" />
+  <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}[ProductName] を修復しています" Overridable="yes" />
+  <String Id="ProgressDlgTextRemoving" Value="セットアップ ウィザードが [ProductName] を削除する間、しばらくお待ちください。" Overridable="yes" />
+  <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}[ProductName] を削除しています" Overridable="yes" />
+  <String Id="ProgressDlgProgressBar" Value="処理完了" Overridable="yes" />
+  <String Id="ProgressDlgStatusLabel" Value="状態:" Overridable="yes" />
+  <String Id="ResumeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="ResumeDlgInstall" Value="インストール(&amp;I)" Overridable="yes" />
+  <String Id="ResumeDlgBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="ResumeDlgDescription" Value="セットアップ ウィザードは、[ProductName] のコンピューターへの再インストールを開始します。続行する場合は［インストール］を、セットアップ ウィザードを終了する場合は［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードを再開します。" Overridable="yes" />
+  <String Id="SetupTypeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="SetupTypeDlgTypicalButton" Value="標準(&amp;T)" Overridable="yes" />
+  <String Id="SetupTypeDlgTypicalButtonTooltip" Value="標準インストール" Overridable="yes" />
+  <String Id="SetupTypeDlgCustomButton" Value="カスタム(&amp;U)" Overridable="yes" />
+  <String Id="SetupTypeDlgCustomButtonTooltip" Value="カスタム インストール" Overridable="yes" />
+  <String Id="SetupTypeDlgCompleteButton" Value="完全(&amp;O)" Overridable="yes" />
+  <String Id="SetupTypeDlgCompleteButtonTooltip" Value="完全インストール" Overridable="yes" />
+  <String Id="SetupTypeDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="SetupTypeDlgTitle" Value="{\WixUI_Font_Title}セットアップの種類の選択" Overridable="yes" />
+  <String Id="SetupTypeDlgDescription" Value="目的に合わせてインストールの種類を選択してください。" Overridable="yes" />
+  <String Id="SetupTypeDlgTypicalText" Value="最もよく使用される機能をインストールします。ほとんどのユーザーにお勧めします。" Overridable="yes" />
+  <String Id="SetupTypeDlgCustomText" Value="ユーザーが、インストールするプログラムの機能やインストール先を選択することができます。詳しい知識のある方にお勧めします。" Overridable="yes" />
+  <String Id="SetupTypeDlgCompleteText" Value="プログラムのすべての機能がインストールされます。" Overridable="yes" />
+  <String Id="UserExit_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="UserExitBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードが中止されました。" Overridable="yes" />
+  <String Id="UserExitDescription1" Value="[ProductName] のセットアップ ウィザードが中止されました。システムは変更されていません。後でこのプログラムをインストールする場合は、再度インストールを実行してください。" Overridable="yes" />
+  <String Id="UserExitDescription2" Value="［終了］をクリックして、セットアップ ウィザードを終了してください。" Overridable="yes" />
+  <String Id="VerifyReadyDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="VerifyReadyDlgBannerBitmap" Value="WixUI_Bmp_Banner" Overridable="yes" />
+  <String Id="VerifyReadyDlgInstall" Value="インストール(&amp;I)" Overridable="yes" />
+  <String Id="VerifyReadyDlgInstallText" Value="［インストール］をクリックして、インストールを開始してください。インストール設定を確認または変更するには、［戻る］をクリックします。［キャンセル］をクリックすると、ウィザードを終了します。" Overridable="yes" />
+  <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}[ProductName] のインストールの準備が完了しました。" Overridable="yes" />
+  <String Id="VerifyReadyDlgChange" Value="変更(&amp;C)" Overridable="yes" />
+  <String Id="VerifyReadyDlgChangeText" Value="［変更］をクリックして、インストールの変更を開始してください。インストール設定を確認または変更するには、［戻る］をクリックします。［キャンセル］をクリックすると、ウィザードを終了します。" Overridable="yes" />
+  <String Id="VerifyReadyDlgChangeTitle" Value="{\WixUI_Font_Title}[ProductName] の変更の準備が完了しました。" Overridable="yes" />
+  <String Id="VerifyReadyDlgRepair" Value="修復(&amp;P)" Overridable="yes" />
+  <String Id="VerifyReadyDlgRepairText" Value="［修復］をクリックして、[ProductName] を修復してください。インストール設定を確認または変更するには、［戻る］をクリックします。［キャンセル］をクリックすると、ウィザードを終了します。" Overridable="yes" />
+  <String Id="VerifyReadyDlgRepairTitle" Value="{\WixUI_Font_Title}[ProductName] の修復の準備が完了しました。" Overridable="yes" />
+  <String Id="VerifyReadyDlgRemove" Value="削除(&amp;R)" Overridable="yes" />
+  <String Id="VerifyReadyDlgRemoveText" Value="［削除］をクリックして、[ProductName] を削除してください。インストール設定を確認または変更するには、［戻る］をクリックします。［キャンセル］をクリックすると、ウィザードを終了します。" Overridable="yes" />
+  <String Id="VerifyReadyDlgRemoveTitle" Value="{\WixUI_Font_Title}[ProductName] の削除の準備が完了しました。" Overridable="yes" />
+  <String Id="WaitForCostingDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="WaitForCostingDlgReturn" Value="戻る(&amp;R)" Overridable="yes" />
+  <String Id="WaitForCostingDlgText" Value="セットアップ ウィザードが必要なディスク領域を調べている間お待ちください。" Overridable="yes" />
+  <String Id="WaitForCostingDlgIcon" Value="WixUI_Ico_Exclam" Overridable="yes" />
+  <String Id="WaitForCostingDlgIconTooltip" Value="感嘆符アイコン" Overridable="yes" />
+  <String Id="WelcomeDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="WelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="WelcomeDlgDescription" Value="セットアップ ウィザードは、[ProductName] をコンピューターにインストールします。続行する場合は［次へ］を、セットアップ ウィザードを終了する場合は［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}[ProductName] のセットアップ ウィザードへようこそ。" Overridable="yes" />
+  <String Id="WelcomeEulaDlg_Title" Value="[ProductName] のセットアップ" Overridable="yes" />
+  <String Id="WelcomeEulaDlgBitmap" Value="WixUI_Bmp_Dialog" Overridable="yes" />
+  <String Id="WelcomeEulaDlgLicenseAcceptedCheckBox" Value="ソフトウェア使用許諾契約書に同意します(&amp;A)" Overridable="yes" />
+  <String Id="WelcomeEulaDlgInstall" Value="インストール(&amp;I)" Overridable="yes" />
+  <String Id="WelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}[ProductName] のソフトウェア使用許諾契約書をお読みください。" Overridable="yes" />
+  <String Id="ProgressTextInstallValidate" Value="インストールの確認をしています" Overridable="yes" />
+  <String Id="ProgressTextInstallFiles" Value="新しいファイルをコピーしています" Overridable="yes" />
+  <String Id="ProgressTextInstallFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]、サイズ: [6]" Overridable="yes" />
+  <String Id="ProgressTextInstallAdminPackage" Value="ネットワーク インストール ファイルをコピーしています" Overridable="yes" />
+  <String Id="ProgressTextInstallAdminPackageTemplate" Value="ファイル: [1]、ディレクトリ: [9]、サイズ: [6]" Overridable="yes" />
+  <String Id="ProgressTextFileCost" Value="必要な領域を計算しています" Overridable="yes" />
+  <String Id="ProgressTextCostInitialize" Value="必要な領域を計算しています" Overridable="yes" />
+  <String Id="ProgressTextCostFinalize" Value="必要な領域を計算しています" Overridable="yes" />
+  <String Id="ProgressTextCreateShortcuts" Value="ショートカットを作成しています" Overridable="yes" />
+  <String Id="ProgressTextCreateShortcutsTemplate" Value="ショートカット: [1]" Overridable="yes" />
+  <String Id="ProgressTextPublishComponents" Value="正規のコンポーネントを設定しています" Overridable="yes" />
+  <String Id="ProgressTextPublishComponentsTemplate" Value="コンポーネント ID: [1]、修飾子: [2]" Overridable="yes" />
+  <String Id="ProgressTextPublishFeatures" Value="製品の機能を設定しています" Overridable="yes" />
+  <String Id="ProgressTextPublishFeaturesTemplate" Value="機能: [1]" Overridable="yes" />
+  <String Id="ProgressTextPublishProduct" Value="製品情報を設定しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterClassInfo" Value="クラス サーバーを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterClassInfoTemplate" Value="クラス ID: [1]" Overridable="yes" />
+  <String Id="ProgressTextRegisterExtensionInfo" Value="エクステンション サーバーを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterExtensionInfoTemplate" Value="拡張子: [1]" Overridable="yes" />
+  <String Id="ProgressTextRegisterMIMEInfo" Value="MIME 情報を登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterMIMEInfoTemplate" Value="MIME コンテンツ タイプ: [1]、拡張子: [2]" Overridable="yes" />
+  <String Id="ProgressTextRegisterProgIdInfo" Value="プログラム識別子を登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterProgIdInfoTemplate" Value="ProgID: [1]" Overridable="yes" />
+  <String Id="ProgressTextAllocateRegistrySpace" Value="レジストリ領域を割り当てています" Overridable="yes" />
+  <String Id="ProgressTextAllocateRegistrySpaceTemplate" Value="空き領域: [1]" Overridable="yes" />
+  <String Id="ProgressTextAppSearch" Value="インストールされているプログラムを検索しています" Overridable="yes" />
+  <String Id="ProgressTextAppSearchTemplate" Value="プロパティ: [1]、シグニチャ: [2]" Overridable="yes" />
+  <String Id="ProgressTextBindImage" Value="実行可能ファイルをバインドしています" Overridable="yes" />
+  <String Id="ProgressTextBindImageTemplate" Value="ファイル: [1]" Overridable="yes" />
+  <String Id="ProgressTextCCPSearch" Value="正規の製品を検索しています" Overridable="yes" />
+  <String Id="ProgressTextCreateFolders" Value="フォルダーを作成しています" Overridable="yes" />
+  <String Id="ProgressTextCreateFoldersTemplate" Value="フォルダー: [1]" Overridable="yes" />
+  <String Id="ProgressTextDeleteServices" Value="サービスを削除しています" Overridable="yes" />
+  <String Id="ProgressTextDeleteServicesTemplate" Value="サービス: [1]" Overridable="yes" />
+  <String Id="ProgressTextDuplicateFiles" Value="ファイルを複製しています" Overridable="yes" />
+  <String Id="ProgressTextDuplicateFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]、サイズ: [6]" Overridable="yes" />
+  <String Id="ProgressTextFindRelatedProducts" Value="関連アプリケーションを検索しています" Overridable="yes" />
+  <String Id="ProgressTextFindRelatedProductsTemplate" Value="見つかったアプリケーション: [1]" Overridable="yes" />
+  <String Id="ProgressTextInstallODBC" Value="ODBC コンポーネントをインストールしています" Overridable="yes" />
+  <String Id="ProgressTextInstallServices" Value="新しいサービスをインストールしています" Overridable="yes" />
+  <String Id="ProgressTextInstallServicesTemplate" Value="サービス: [2]" Overridable="yes" />
+  <String Id="ProgressTextLaunchConditions" Value="起動条件を評価しています" Overridable="yes" />
+  <String Id="ProgressTextMigrateFeatureStates" Value="関連アプリケーションから機能の状態を移行しています" Overridable="yes" />
+  <String Id="ProgressTextMigrateFeatureStatesTemplate" Value="アプリケーション: [1]" Overridable="yes" />
+  <String Id="ProgressTextMoveFiles" Value="ファイルを移動しています" Overridable="yes" />
+  <String Id="ProgressTextMoveFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]、サイズ: [6]" Overridable="yes" />
+  <String Id="ProgressTextPatchFiles" Value="ファイルをアップデートしています" Overridable="yes" />
+  <String Id="ProgressTextPatchFilesTemplate" Value="ファイル: [1]、ディレクトリ: [2]、サイズ: [3]" Overridable="yes" />
+  <String Id="ProgressTextProcessComponents" Value="コンポーネントの登録を更新しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterComPlus" Value="COM+ アプリケーションおよびコンポーネントを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterComPlusTemplate" Value="AppId: [1]{{, AppType: [2], Users: [3], RSN: [4]}}" Overridable="yes" />
+  <String Id="ProgressTextRegisterFonts" Value="フォントを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterFontsTemplate" Value="フォント: [1]" Overridable="yes" />
+  <String Id="ProgressTextRegisterProduct" Value="製品を登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterProductTemplate" Value="[1]" Overridable="yes" />
+  <String Id="ProgressTextRegisterTypeLibraries" Value="タイプ ライブラリを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterTypeLibrariesTemplate" Value="LibID: [1]" Overridable="yes" />
+  <String Id="ProgressTextRegisterUser" Value="ユーザーを登録しています" Overridable="yes" />
+  <String Id="ProgressTextRegisterUserTemplate" Value="[1]" Overridable="yes" />
+  <String Id="ProgressTextRemoveDuplicateFiles" Value="重複するファイルを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveDuplicateFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]" Overridable="yes" />
+  <String Id="ProgressTextRemoveEnvironmentStrings" Value="環境変数を更新しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveEnvironmentStringsTemplate" Value="変数名: [1]、値: [2]、アクション[3]" Overridable="yes" />
+  <String Id="ProgressTextRemoveExistingProducts" Value="プログラムを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveExistingProductsTemplate" Value="アプリケーション: [1]、コマンド ライン: [2]" Overridable="yes" />
+  <String Id="ProgressTextRemoveFiles" Value="ファイルを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]" Overridable="yes" />
+  <String Id="ProgressTextRemoveFolders" Value="フォルダーを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveFoldersTemplate" Value="フォルダー: [1]" Overridable="yes" />
+  <String Id="ProgressTextRemoveIniValues" Value="INI ファイルのエントリを削除しています。" Overridable="yes" />
+  <String Id="ProgressTextRemoveIniValuesTemplate" Value="ファイル: [1]、セクション: [2]、キー: [3]、値: [4]" Overridable="yes" />
+  <String Id="ProgressTextRemoveODBC" Value="ODBC コンポーネントを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveRegistryValues" Value="システム レジストリの値を削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveRegistryValuesTemplate" Value="キー: [1]、名前: [2]" Overridable="yes" />
+  <String Id="ProgressTextRemoveShortcuts" Value="ショートカットを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRemoveShortcutsTemplate" Value="ショートカット: [1]" Overridable="yes" />
+  <String Id="ProgressTextRMCCPSearch" Value="正規の製品を検索しています" Overridable="yes" />
+  <String Id="ProgressTextSelfRegModules" Value="モジュールを登録しています" Overridable="yes" />
+  <String Id="ProgressTextSelfRegModulesTemplate" Value="ファイル: [1]、フォルダー: [2]" Overridable="yes" />
+  <String Id="ProgressTextSelfUnregModules" Value="モジュールの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextSelfUnregModulesTemplate" Value="ファイル: [1]、フォルダー: [2]" Overridable="yes" />
+  <String Id="ProgressTextSetODBCFolders" Value="ODBC ディレクトリを初期化しています" Overridable="yes" />
+  <String Id="ProgressTextStartServices" Value="サービスを開始しています" Overridable="yes" />
+  <String Id="ProgressTextStartServicesTemplate" Value="サービス: [1]" Overridable="yes" />
+  <String Id="ProgressTextStopServices" Value="サービスを停止しています" Overridable="yes" />
+  <String Id="ProgressTextStopServicesTemplate" Value="サービス: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnpublishComponents" Value="正規のコンポーネントを非設定にしています" Overridable="yes" />
+  <String Id="ProgressTextUnpublishComponentsTemplate" Value="コンポーネント ID: [1]、修飾子: [2]" Overridable="yes" />
+  <String Id="ProgressTextUnpublishFeatures" Value="製品の機能を非設定にしています" Overridable="yes" />
+  <String Id="ProgressTextUnpublishFeaturesTemplate" Value="機能: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterClassInfo" Value="クラス サーバーの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterClassInfoTemplate" Value="クラス ID: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterComPlus" Value="COM+ アプリケーションおよびコンポーネントの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterComPlusTemplate" Value="AppId: [1]{{, AppType: [2]}}" Overridable="yes" />
+  <String Id="ProgressTextUnregisterExtensionInfo" Value="エクステンション サーバーの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterExtensionInfoTemplate" Value="拡張子: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterFonts" Value="フォントの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterFontsTemplate" Value="フォント: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterMIMEInfo" Value="MIME 情報の登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterMIMEInfoTemplate" Value="MIME コンテンツ タイプ: [1]、拡張子: [2]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterProgIdInfo" Value="プログラム識別子の登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterProgIdInfoTemplate" Value="ProgID: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnregisterTypeLibraries" Value="タイプ ライブラリの登録を解除しています" Overridable="yes" />
+  <String Id="ProgressTextUnregisterTypeLibrariesTemplate" Value="LibID: [1]" Overridable="yes" />
+  <String Id="ProgressTextWriteEnvironmentStrings" Value="環境変数を更新しています" Overridable="yes" />
+  <String Id="ProgressTextWriteEnvironmentStringsTemplate" Value="変数名: [1]、値: [2]、アクション[3]" Overridable="yes" />
+  <String Id="ProgressTextWriteIniValues" Value="INI ファイルの値を書き込んでいます。" Overridable="yes" />
+  <String Id="ProgressTextWriteIniValuesTemplate" Value="ファイル: [1]、セクション: [2]、キー: [3]、値: [4]" Overridable="yes" />
+  <String Id="ProgressTextWriteRegistryValues" Value="システム レジストリの値を書き込んでいます" Overridable="yes" />
+  <String Id="ProgressTextWriteRegistryValuesTemplate" Value="キー: [1]、名前: [2]、値: [3]" Overridable="yes" />
+  <String Id="ProgressTextAdvertise" Value="アプリケーションのインストール情報を通知しています" Overridable="yes" />
+  <String Id="ProgressTextGenerateScript" Value="アクションに関するスクリプトを生成しています:" Overridable="yes" />
+  <String Id="ProgressTextGenerateScriptTemplate" Value="[1]" Overridable="yes" />
+  <String Id="ProgressTextInstallSFPCatalogFile" Value="システム カタログをインストールしています" Overridable="yes" />
+  <String Id="ProgressTextInstallSFPCatalogFileTemplate" Value="ファイル: [1]、依存関係: [2]" Overridable="yes" />
+  <String Id="ProgressTextMsiPublishAssemblies" Value="アセンブリ情報を設定にしています" Overridable="yes" />
+  <String Id="ProgressTextMsiPublishAssembliesTemplate" Value="アプリケーション コンテキスト:[1]、アセンブリ名:[2]" Overridable="yes" />
+  <String Id="ProgressTextMsiUnpublishAssemblies" Value="アセンブリ情報を非設定にしています" Overridable="yes" />
+  <String Id="ProgressTextMsiUnpublishAssembliesTemplate" Value="アプリケーション コンテキスト:[1]、アセンブリ名:[2]" Overridable="yes" />
+  <String Id="ProgressTextRollback" Value="ロールバックしています:" Overridable="yes" />
+  <String Id="ProgressTextRollbackTemplate" Value="[1]" Overridable="yes" />
+  <String Id="ProgressTextRollbackCleanup" Value="バックアップ ファイルを削除しています" Overridable="yes" />
+  <String Id="ProgressTextRollbackCleanupTemplate" Value="ファイル: [1]" Overridable="yes" />
+  <String Id="ProgressTextUnmoveFiles" Value="移動したファイルを削除しています" Overridable="yes" />
+  <String Id="ProgressTextUnmoveFilesTemplate" Value="ファイル: [1]、ディレクトリ: [9]" Overridable="yes" />
+  <String Id="ProgressTextUnpublishProduct" Value="製品情報を非設定にしています" Overridable="yes" />
+  <String Id="Error0" Value="{{致命的なエラー: }}" Overridable="yes" />
+  <String Id="Error1" Value="{{エラー [1]。 }}" Overridable="yes" />
+  <String Id="Error2" Value="警告 [1]。" Overridable="yes" />
+  <String Id="Error4" Value="情報 [1]。" Overridable="yes" />
+  <String Id="Error5" Value="予期しないエラーが発生しました。このパッケージに問題がある可能性があります。エラー コード: [1]。{{引数: [2]、 [3]、 [4]}}" Overridable="yes" />
+  <String Id="Error7" Value="{{ディスクがいっぱいです。}}" Overridable="yes" />
+  <String Id="Error8" Value="アクション [Time]: [1]。[2]" Overridable="yes" />
+  <String Id="Error9" Value="[ProductName]" Overridable="yes" />
+  <String Id="Error10" Value="{[2]}{, [3]}{, [4]}" Overridable="yes" />
+  <String Id="Error11" Value="メッセージ 種類: [1]、 引数: [2]" Overridable="yes" />
+  <String Id="Error12" Value="=== ログ開始: [Date]  [Time] ===" Overridable="yes" />
+  <String Id="Error13" Value="=== ログ終了: [Date]  [Time] ===" Overridable="yes" />
+  <String Id="Error14" Value="アクション開始 [Time]: [1]。" Overridable="yes" />
+  <String Id="Error15" Value="アクション終了 [Time]: [1]。 戻り値 [2]。" Overridable="yes" />
+  <String Id="Error16" Value="残り時間: {[1] 分 }{[2] 秒}" Overridable="yes" />
+  <String Id="Error17" Value="メモリ不足です。再試行する前に他のプログラムを閉じてください。" Overridable="yes" />
+  <String Id="Error18" Value="インストーラーから応答がありません。" Overridable="yes" />
+  <String Id="Error19" Value="インストールを完了する前にインストーラーが停止しました。" Overridable="yes" />
+  <String Id="Error20" Value="Windows が [ProductName] を構成する間お待ちください" Overridable="yes" />
+  <String Id="Error21" Value="必要な情報を収集しています..." Overridable="yes" />
+  <String Id="Error22" Value="このプログラムの古いバージョンを削除しています..." Overridable="yes" />
+  <String Id="Error23" Value="このプログラムの古いバージョンを削除する準備をしています..." Overridable="yes" />
+  <String Id="Error32" Value="{[ProductName] }のセットアップは正常に終了しました。" Overridable="yes" />
+  <String Id="Error33" Value="{[ProductName] }のセットアップに失敗しました。" Overridable="yes" />
+  <String Id="Error1101" Value="ファイル [2] からの読み取りでエラーが発生しました。{{ システム エラー [3]。}} このファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1301" Value="ファイル &apos;[2]&apos; を作成できません。同じ名前のディレクトリが既に存在します。セットアップを取り消すか、別の場所へのインストールを試してください。" Overridable="yes" />
+  <String Id="Error1302" Value="次のディスクを挿入して［OK］をクリックしてください: [2]" Overridable="yes" />
+  <String Id="Error1303" Value="特権が不十分なため、次のディレクトリにアクセスできません: [2]。 インストールを続行できません。管理者としてログオンするか、システム管理者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1304" Value="ファイル [2] への書き込みでエラーが発生しました。このディレクトリへのアクセス権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1305" Value="ファイル [2] からの読み取りでエラーが発生しました。{{ システム エラー [3]。}} このファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1306" Value="他のアプリケーションがファイル &apos;[2]&apos; を排他的に使用しています。他のアプリケーションをすべて終了してから、［再試行］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1307" Value="ファイル: [2] をインストールするために、十分なディスク領域がありません。ディスク領域を開放してから、［再試行］をクリックしてください。終了する場合は、［中止］をクリックします。" Overridable="yes" />
+  <String Id="Error1308" Value="ソース ファイル [2] が見つかりませんでした。このファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1309" Value="ファイル [3] からの読み取りでエラーが発生しました。{{ システム エラー [2]。}} ファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1310" Value="ファイル [3] への書き込みでエラーが発生しました。{{ システム エラー[2]。}} このディレクトリへのアクセス権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1311" Value="ソース ファイルが見つかりません。{{(cabinet)}}: [2]。ファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1312" Value="ディレクトリ &apos;[2]&apos; を作成できません。この名前を持つファイルがすでに存在しています。ファイルの名前を変更するか、削除してから、［再試行］をクリックしてください。または［キャンセル］をクリックして、終了してください。" Overridable="yes" />
+  <String Id="Error1313" Value="ボリューム [2] は現在使用できません。他のボリュームを選択してください。" Overridable="yes" />
+  <String Id="Error1314" Value="指定されたパス &apos;[2]&apos; は使用できません。" Overridable="yes" />
+  <String Id="Error1315" Value="指定されたフォルダー: [2] に書き込めません。" Overridable="yes" />
+  <String Id="Error1316" Value="ファイル: [2] の読み取り中に、ネットワーク エラーが発生しました。" Overridable="yes" />
+  <String Id="Error1317" Value="ディレクトリ: [2] を作成中に、エラーが発生しました。" Overridable="yes" />
+  <String Id="Error1318" Value="ディレクトリ: [2] を作成中に、ネットワーク エラーが発生しました。" Overridable="yes" />
+  <String Id="Error1319" Value="ソース ファイル キャビネット: [2] を開いている途中で、ネットワーク エラーが発生しました。" Overridable="yes" />
+  <String Id="Error1320" Value="指定されたパスは長すぎます [2]。" Overridable="yes" />
+  <String Id="Error1321" Value="フォルダー: [2] を変更するための十分な特権がありません。" Overridable="yes" />
+  <String Id="Error1322" Value="フォルダー パス &apos;[2]&apos; の一部が無効です。空またはシステムで許容されている長さを超えています。" Overridable="yes" />
+  <String Id="Error1323" Value="フォルダー パス &apos;[2]&apos; にフォルダー パスに無効な単語が含まれています。" Overridable="yes" />
+  <String Id="Error1324" Value="フォルダー パス &apos;[2]&apos; に無効な文字が含まれています。" Overridable="yes" />
+  <String Id="Error1325" Value="&apos;[2]&apos; は短いファイル名としては正しくありません。" Overridable="yes" />
+  <String Id="Error1326" Value="ファイル セキュリティ:  [3] の取得でエラーが発生しました。GetLastError: [2]。" Overridable="yes" />
+  <String Id="Error1327" Value="無効なドライブ: [2]" Overridable="yes" />
+  <String Id="Error1328" Value="ファイル [2] をアップデート中にエラーが発生しました。 詳細については製造元にお問い合わせください。{{システム エラー: [3]}}" Overridable="yes" />
+  <String Id="Error1329" Value="キャビネット ファイル [2] はデジタル署名が付いていないため、必要なファイルをインストールできません。キャビネット ファイルが壊れている可能性があります。" Overridable="yes" />
+  <String Id="Error1330" Value="キャビネット ファイル [2] のデジタル署名が無効なため、必要なファイルをインストールできません。キャビネット ファイルが壊れている可能性があります {{  WinVerifyTrust からエラー [3] が返されました }}。" Overridable="yes" />
+  <String Id="Error1331" Value="[2] ファイルを正しくコピーできませんでした: CRC エラー。" Overridable="yes" />
+  <String Id="Error1332" Value="[2] ファイルを正しく移動できませんでした: CRC エラー。" Overridable="yes" />
+  <String Id="Error1333" Value="[2] ファイルを正しくアップデートできませんでした: CRC エラー。" Overridable="yes" />
+  <String Id="Error1334" Value="ファイル &apos;[2]&apos; はキャビネット ファイル &apos;[3]&apos; に見つからないため、インストールできません。CD/DVD からの読み取りエラー、またはこのパッケージに関する問題が発生している可能性があります。" Overridable="yes" />
+  <String Id="Error1335" Value="このインストールに必要なキャビネット ファイル &apos;[2]&apos; は壊れているため使用できません。DVD からの読み取りエラー、またはこのパッケージに関する問題が発生している可能性があります。" Overridable="yes" />
+  <String Id="Error1336" Value="このインストールを完了するために必要な一時ファイルの作成中にエラーが発生しました。{{  フォルダー: [3]。システム エラー コード: [2]}}" Overridable="yes" />
+  <String Id="Error1401" Value="キー [2] を作成できませんでした。{{ システム エラー [3]。}}  このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1402" Value="キー [2] を開くことができませんでした。{{ システム エラー [3]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1403" Value="キー [3] から 値 [2] を削除できませんでした。{{ システム エラー [4]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1404" Value="キー [2] を削除できませんでした。{{ システム エラー [3]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1405" Value="キー [3] から 値 [2] を読み取れませんでした。{{ システム エラー [4]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1406" Value="値 [2] のキー [3] への書き込みでエラーが発生しました。{{ システム エラー [4]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1407" Value="キー [2] の値の名前を取得できませんでした。 {{ システム エラー [3]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1408" Value="キー [2] のサブ キー名の取得でエラーが発生しました。 {{ システム エラー [3]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1409" Value="キー [2] のセキュリティ情報が読み取れませんでした。{{ システム エラー [3]。}} このキーへの十分なアクセス権があるか確認してください。またはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1410" Value="使用可能なレジストリ領域を増やすことができませんでした。このプログラムをインストールするには、[2] KB のレジストリ領域が必要です。" Overridable="yes" />
+  <String Id="Error1500" Value="別のインストールが現在行われています。このインストールが完了しなければ、新たにインストールを行うことはできません。" Overridable="yes" />
+  <String Id="Error1501" Value="セキュリティ保護されているデータにアクセスしているときに、エラーが発生しました。Windows インストーラーが正しく構成されていることを確認してから、再度セットアップを実行してください。" Overridable="yes" />
+  <String Id="Error1502" Value="ユーザー &apos;[2]&apos; によって、製品 &apos;[3]&apos; のセットアップが既に実行されています。このプログラムを使う前に、このユーザーは再度セットアップを実行する必要があります。現在のインストールはこのまま続行されます。" Overridable="yes" />
+  <String Id="Error1503" Value="ユーザー &apos;[2]&apos; によって、製品 &apos;[3]&apos; のセットアップが既に実行されています。このプログラムを使う前に、このユーザーは再度セットアップを実行する必要があります。" Overridable="yes" />
+  <String Id="Error1601" Value="ディスク領域が不足しています: ボリューム: &apos;[2]&apos;; 必要な領域: [3] KB; 使用可能な領域: [4] KB。ディスクの領域を増やして再度実行してください。" Overridable="yes" />
+  <String Id="Error1602" Value="キャンセルしますか?" Overridable="yes" />
+  <String Id="Error1603" Value="ファイル [2][3] は次により使われています {名前: [4]、ID: [5]、ウィンドウ タイトル: &apos;[6]&apos;}。このアプリケーションを終了し、再度実行してください。" Overridable="yes" />
+  <String Id="Error1604" Value="&apos;[2]&apos; が既にインストールされているため、セットアップが完了できません。この二つのプログラムを同じコンピューターにインストールすることはできません。" Overridable="yes" />
+  <String Id="Error1605" Value="ボリューム &quot;[2]&quot; のディスク領域が不足しているため、リカバリーを有効にしたままではセットアップを続行できません。[3] KB 必要ですが、[4] KB しかありません。リカバリー情報を保存しないでセットアップを続行するには［無視］を、利用可能な領域を再確認するには［再試行］を、セットアップを終了するには［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1606" Value="ネットワーク上の場所 [2] にアクセスできませんでした。" Overridable="yes" />
+  <String Id="Error1607" Value="セットアップを続行するには、次のプログラムを終了する必要があります。:" Overridable="yes" />
+  <String Id="Error1608" Value="必要なアプリケーションがインストールされていません。" Overridable="yes" />
+  <String Id="Error1609" Value="セキュリティ設定の適用中にエラーが発生しました。[2] は有効なユーザーまたはグループではありません。これはセットアップに関する問題か、またはネットワーク上のドメイン コントローラへの接続問題である可能性があります。ネットワーク接続を確認してから［再試行］をクリックするか、［キャンセル］をクリックして、セットアップを終了してください。{{ユーザーの SID が見つかりません。システム エラー [3]}}" Overridable="yes" />
+  <String Id="Error1610" Value="システムの稼働中には更新できないファイルまたはサービスを更新する必要があります。セットアップの続行を選択すると、更新処理を完了するために、システムの再起動が必要になります。" Overridable="yes" />
+  <String Id="Error1611" Value="要求されたアプリケーションの全てを自動的に終了することが出来ませんでした。インストールを続行する前に、更新が必要なファイルを使用しているアプリケーションが終了されていることを確認して下さい。" Overridable="yes" />
+  <String Id="Error1651" Value="管理者ユーザーがパッチの適用に失敗しました。アプリケーションは、ユーザーごとまたは全ユーザー向けに、管理されてアドバタイズされています。" Overridable="yes" />
+  <String Id="Error1701" Value="キー [2] は有効ではありません。正しいキーを入力したか確認してください。" Overridable="yes" />
+  <String Id="Error1702" Value="[2] に行った変更を完了するために、システムを再起動する必要があります。すぐに再起動する場合は［はい］を、後で手動で再起動する場合は［いいえ］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1703" Value="[2] に行った変更を完了するために、システムを再起動する必要があります。すぐに再起動する場合は［はい］を、後で手動で再起動する場合は［いいえ］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1704" Value="[2] のインストールは現在中断されています。続行するには、このインストールによって行われた変更を取り消す必要があります。これらの変更を取り消しますか?" Overridable="yes" />
+  <String Id="Error1705" Value="この製品のインストールは現在進行中です。続行するには、インストールによって行われた変更を取り消す必要があります。これらの変更を取り消しますか?" Overridable="yes" />
+  <String Id="Error1706" Value="製品 [2] のインストール パッケージが見つかりません。有効なインストール パッケージ &apos;[3]&apos; を使用してセットアップを再度実行してください。" Overridable="yes" />
+  <String Id="Error1707" Value="セットアップは正常に終了しました。" Overridable="yes" />
+  <String Id="Error1708" Value="セットアップに失敗しました。" Overridable="yes" />
+  <String Id="Error1709" Value="プロダクト: [2] -- [3]" Overridable="yes" />
+  <String Id="Error1710" Value="コンピューターを直前の状態に復元するか、後でセットアップを続行することができます。復元しますか?" Overridable="yes" />
+  <String Id="Error1711" Value="インストール情報をディスクに書き込み中にエラーが発生しました。十分なディスク領域があることを確認してから、［再試行］ をクリックして継続するか、または ［キャンセル］ をクリックしてセットアップを中止してください。" Overridable="yes" />
+  <String Id="Error1712" Value="コンピューターを以前の状態に復元するために必要なファイルの一部が見つかりませんでした。復元することができません。" Overridable="yes" />
+  <String Id="Error1713" Value="[2] では必要な製品の一つをインストールできません。テクニカル サポートに問い合わせてください。{{システム エラー: [3]。}}" Overridable="yes" />
+  <String Id="Error1714" Value="[2] の古いバージョンを削除できません。テクニカル サポートに問い合わせてください。{{システム エラー [3]。}}" Overridable="yes" />
+  <String Id="Error1715" Value="インストール [2]" Overridable="yes" />
+  <String Id="Error1716" Value="構成 [2]" Overridable="yes" />
+  <String Id="Error1717" Value="削除 [2]" Overridable="yes" />
+  <String Id="Error1718" Value="ファイル [2] はデジタル署名ポリシーによって拒否されました。" Overridable="yes" />
+  <String Id="Error1719" Value="Windows Installer Service にアクセスできませんでした。これは Windows をセーフ モードで実行中、または Windows Installer が正しくインストールされていない場合に起こります。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1720" Value="この Windows インストーラー パッケージに問題があります。セットアップは必要なスクリプトを実行することができませんでした。サポート担当者またはパッケージ製造元に問い合わせてください。 {{カスタム動作 [2] スクリプト エラー [3]、 [4]: [5] 行 [6], 列 [7], [8] }}" Overridable="yes" />
+  <String Id="Error1721" Value="この Windows インストーラー パッケージに問題があります。セットアップは必要なプログラムを実行できませんでした。サポート担当者またはパッケージ製造元に問い合わせてください。{{操作: [2]、 場所: [3]、 コマンド: [4] }}" Overridable="yes" />
+  <String Id="Error1722" Value="この Windows インストーラー パッケージに問題があります。セットアップは必要なプログラムを実行できませんでした。サポート担当者またはパッケージ製造元に問い合わせてください。{{操作 [2]、 場所: [3]、 コマンド: [4] }}" Overridable="yes" />
+  <String Id="Error1723" Value="この Windows インストーラー パッケージに問題があります。セットアップは必要な DLL を実行できませんでした。サポート担当者またはパッケージ製造元に問い合わせてください。{{操作 [2]、 エントリ: [3]、 ライブラリ: [4] }}" Overridable="yes" />
+  <String Id="Error1724" Value="削除が正常に完了しました。" Overridable="yes" />
+  <String Id="Error1725" Value="削除に失敗しました。" Overridable="yes" />
+  <String Id="Error1726" Value="アドバタイズが正常に完了しました。" Overridable="yes" />
+  <String Id="Error1727" Value="アドバタイズに失敗しました。" Overridable="yes" />
+  <String Id="Error1728" Value="構成が正常に完了しました。" Overridable="yes" />
+  <String Id="Error1729" Value="構成に失敗しました。" Overridable="yes" />
+  <String Id="Error1730" Value="このプログラムを削除するには、管理者としてログオンするか、またはテクニカル サポート グループに問い合わせてください。" Overridable="yes" />
+  <String Id="Error1731" Value="製品 [2] のソース インストール パッケージは、クライアント パッケージとの同期がとれていません。インストール パッケージ &apos;[3]&apos; の有効なコピーを使ってもう一度セットアップを実行してください。" Overridable="yes" />
+  <String Id="Error1732" Value="[2] のインストールを完了するには、コンピューターを再起動する必要があります。現在、他のユーザーがこのコンピューターにログオンしています。再起動すると、他のユーザーの作業内容が失われる可能性があります。再起動しますか?" Overridable="yes" />
+  <String Id="Error1801" Value="パス [2] が有効ではありません。有効なパスを指定してください。" Overridable="yes" />
+  <String Id="Error1802" Value="メモリ不足です。他のプログラムを閉じてから、再度実行してください。" Overridable="yes" />
+  <String Id="Error1803" Value="ドライブ [2] にディスクがありません。ディスクを挿入してから［再試行］をクリックしてください。直前に選択していたボリュームに戻る場合は、［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1804" Value="ドライブ [2] にディスクがありません。ディスクを挿入してから［再試行］をクリックしてください。［参照］ダイアログ ボックスに戻って、別のボリュームを選択する場合は、［キャンセル］をクリックしてください。" Overridable="yes" />
+  <String Id="Error1805" Value="フォルダー [2] は存在しません。既存のフォルダーへのパスを入力してください。" Overridable="yes" />
+  <String Id="Error1806" Value="このフォルダーを読み取るための十分な特権がありません。" Overridable="yes" />
+  <String Id="Error1807" Value="セットアップはインストールのための正しいコピー先を確定できませんでした。" Overridable="yes" />
+  <String Id="Error1901" Value="ソース インストール データベース [2] からの読み取りでエラーが発生しました。" Overridable="yes" />
+  <String Id="Error1902" Value="再起動のスケジュールを設定しています。ファイル [2] の名前を [3] に変更しています。操作を完了するには、再起動する必要があります。" Overridable="yes" />
+  <String Id="Error1903" Value="再起動のスケジュールを設定しています。ファイル [2] を削除しています。操作を完了するには、再起動する必要があります。" Overridable="yes" />
+  <String Id="Error1904" Value="モジュール [2] で登録に失敗しました。HRESULT [3]。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1905" Value="モジュール [2] で登録の解除に失敗しました。HRESULT [3]。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1906" Value="パッケージ [2] のキャッシュに失敗しました。エラー: [3]。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1907" Value="フォント [2] を登録できませんでした。フォントをインストールするための十分なアクセス許可があり、システムがこのフォントをサポートしているか確認してください。" Overridable="yes" />
+  <String Id="Error1908" Value="フォント [2] の登録を削除できませんでした。フォントを削除するための十分なアクセス許可があるか確認してください。" Overridable="yes" />
+  <String Id="Error1909" Value="ショートカット [2] を作成できませんでした。目的のフォルダーが存在するか、またこのフォルダーにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1910" Value="ショートカット [2] を削除できませんでした。ショートカット ファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1911" Value="ファイル [2] のタイプ ライブラリを登録できませんでした。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1912" Value="ファイル [2] のタイプ ライブラリの登録を解除できませんでした。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1913" Value="INI ファイル [2][3] を更新できませんでした。このファイルが存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1914" Value="再起動するときに、ファイル [3] を [2] で置き換えるようにスケジュールすることができませんでした。ファイル [3] への読み込み/書き込みのアクセス許可があるか確認してください。" Overridable="yes" />
+  <String Id="Error1915" Value="ODBC ドライバ マネージャの削除でエラーが発生しました。ODBC エラー [2]: [3]。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1916" Value="ODBC ドライバ マネージャのインストールでエラーが発生しました。ODBC エラー [2]: [3]。サポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1917" Value="ODBC ドライバ [4] の削除でエラーが発生しました。ODBC エラー [2]: [3]。ODBC ドライバを削除するための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1918" Value="ODBC ドライバ [4] のインストールでエラーが発生しました。ODBC エラー [2]: [3]。ファイル [4] が存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1919" Value="ODBC データ ソース [4] の構成でエラーが発生しました。ODBC エラー [2]: [3]。ファイル [4] が存在し、このファイルにアクセスできるか確認してください。" Overridable="yes" />
+  <String Id="Error1920" Value="サービス &apos;[2]&apos; ([3]) を開始できませんでした。システム サービスを開始するための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1921" Value="サービス &apos;[2]&apos; ([3]) を停止できませんでした。システム サービスを停止するための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1922" Value="サービス &apos;[2]&apos; ([3]) を削除できませんでした。システム サービスを削除するための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1923" Value="サービス &apos;[2]&apos; ([3]) をインストールできませんでした。システム サービスをインストールするための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1924" Value="環境変数 &apos;[2]&apos; を更新できませんでした。環境変数を修正するための十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1925" Value="特権が不十分なため、このコンピューターのすべてのユーザーが使用できるようにアプリケーションをインストールすることはできません。管理者としてログオンし、再度セットアップを実行してください。" Overridable="yes" />
+  <String Id="Error1926" Value="ファイル &apos;[3]&apos; に対するファイル セキュリティを設定できませんでした。エラー: [2]。このファイル セキュリティのアクセス許可を変更する十分な特権があるか確認してください。" Overridable="yes" />
+  <String Id="Error1927" Value="コンポーネント サービス (COM+ 1.0) がこのコンピューターにインストールされていません。このインストールを完了するには コンポーネント サービスが必要です。コンポーネント サービスは、Windows 2000 で利用できます。" Overridable="yes" />
+  <String Id="Error1928" Value="COM+ アプリケーションの登録でエラーが発生しました。詳しくはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1929" Value="COM+ アプリケーションの登録解除でエラーが発生しました。詳しくはサポート担当者に問い合わせてください。" Overridable="yes" />
+  <String Id="Error1930" Value="サービス &apos;[2]&apos; ([3]) の説明を変更できませんでした。" Overridable="yes" />
+  <String Id="Error1931" Value="システム ファイル [2] は Windows で保護されているため Windows インストーラー サービスを使って更新できません。このプログラムが正常に動作するにはオペレーティング システムの更新が必要な場合があります。{{パッケージ バージョン: [3]、OS 保護バージョン: [4]}}" Overridable="yes" />
+  <String Id="Error1932" Value="Windows で保護されているファイル [2] は Windows インストーラー サービスでは更新できません。{{パッケージ バージョン: [3]、OS 保護バージョン: [4]、SFP エラー: [5]}}" Overridable="yes" />
+  <String Id="Error1933" Value="Windows インストーラー サービスで、保護されたひとつ以上の Windows ファイルを更新できません。{{SFP エラー: [2]。保護されたファイルの一覧:\r\n[3]}}。" Overridable="yes" />
+  <String Id="Error1934" Value="このコンピューターに設定されているポリシーにより、インストールの許可は無効になっています。" Overridable="yes" />
+  <String Id="Error1935" Value="アセンブリ &quot;[6]&quot; のインストール中にエラーが発生しました。詳細については、ヘルプとサポートを参照してください。HRESULT: [3]. {{アセンブリ インターフェイス: [4]、関数: [5]、コンポーネント: [2]}}" Overridable="yes" />
+  <String Id="Error1936" Value="アセンブリ &apos;[6]&apos; のインストール中にエラーが発生しました。アセンブリに厳密な名前が指定されていないか、署名に使われているキーが短かすぎます。HRESULT: [3]. {{アセンブリ インターフェイス: [4]、関数: [5]、コンポーネント: [2]}}" Overridable="yes" />
+  <String Id="Error1937" Value="アセンブリ &apos;[6]&apos; のインストール中にエラーが発生しました。署名またはカタログが検証できないか、有効ではありません。HRESULT: [3]. {{アセンブリ インターフェイス: [4]、関数: [5]、コンポーネント: [2]}}" Overridable="yes" />
+  <String Id="Error1938" Value="アセンブリ &apos;[6]&apos; のインストール中にエラーが発生しました。アセンブリのモジュールの一つまたはそれ以上が見つかりません。HRESULT: [3]. {{アセンブリ インターフェイス: [4]、関数: [5]、コンポーネント: [2]}}" Overridable="yes" />
+  <String Id="Error1939" Value="サービス &apos;[2]&apos; ([3]) を構成することが出来ませんでした。パッケージに問題があるか、あなたの権限に問題があると思われます。あなたがシステム サービスを構成するのに十分な特権を持っているかどうか確認して下さい。" Overridable="yes" />
+  <String Id="Error1940" Value="サービス &apos;[2]&apos; ([3]) を構成することが出来ませんでした。サービスの構成は、Windows Vista、Windows Server 2008、またはそれ以降でのみサポートされています。" Overridable="yes" />
+  <String Id="Error1941" Value="パッケージに LockPermissions テーブルと MsiLockPermissionsEx テーブルの両方が見付かりました。どちらか一つだけでなければなりません。これはインストーラー パッケージの問題です。" Overridable="yes" />
+  <String Id="Error1942" Value="テーブル [5] の オブジェクト [4] をインストールする時に、複数の条件 (&apos;[2]&apos; と &apos;[3]&apos;) が「真」になりました。これはインストーラー パッケージの問題である可能性があります。" Overridable="yes" />
+  <String Id="Error1943" Value="テーブル [4] のオブジェクト [3] に対する SDDL 文字列 &apos;[2]&apos; を妥当なセキュリティ ディスクリプターとして解決することが出来ませんでした。" Overridable="yes" />
+  <String Id="Error1944" Value="サービス &apos;[3]&apos; に対してセキュリティを設定することが出来ませんでした。エラー : [2]。あなたがこのサービスのセキュリティ権限を変更するための十分な特権を持っているかどうか、確認して下さい。" Overridable="yes" />
+  <String Id="Error1945" Value="あなたはこの製品の再アドバタイズを実行するための十分な特権を持っていません。再アドバタイズはローカル システム アカウントによって開始して、MsiAdvertiseScript API を呼び出す必要があります。" Overridable="yes" />
+  <String Id="Error1946" Value="ショートカット &apos;[3]&apos; のプロパティ &apos;[2]&apos; を設定することが出来ませんでした。{{ HRESULT [4].}}" Overridable="yes" />
+  <String Id="UITextbytes" Value="バイト" Overridable="yes" />
+  <String Id="UITextGB" Value="GB" Overridable="yes" />
+  <String Id="UITextKB" Value="KB" Overridable="yes" />
+  <String Id="UITextMB" Value="MB" Overridable="yes" />
+  <String Id="UITextMenuAbsent" Value="インストールしない" Overridable="yes" />
+  <String Id="UITextMenuAdvertise" Value="必要になった時にインストール" Overridable="yes" />
+  <String Id="UITextMenuAllCD" Value="すべて CD/DVD から実行" Overridable="yes" />
+  <String Id="UITextMenuAllLocal" Value="すべてローカルのハード ドライブにインストール" Overridable="yes" />
+  <String Id="UITextMenuAllNetwork" Value="すべてネットワークから実行" Overridable="yes" />
+  <String Id="UITextMenuCD" Value="CD/DVD から実行" Overridable="yes" />
+  <String Id="UITextMenuLocal" Value="ローカルのハード ドライブにインストール" Overridable="yes" />
+  <String Id="UITextMenuNetwork" Value="ネットワークから実行" Overridable="yes" />
+  <String Id="UITextNewFolder" Value="Folder|新規フォルダー" Overridable="yes" />
+  <String Id="UITextScriptInProgress" Value="必要な情報を収集しています..." Overridable="yes" />
+  <String Id="UITextSelAbsentAbsent" Value="インストールしません。" Overridable="yes" />
+  <String Id="UITextSelAbsentAdvertise" Value="必要になった時にインストールされるように設定します。" Overridable="yes" />
+  <String Id="UITextSelAbsentCD" Value="CD/DVD から実行するように設定します。" Overridable="yes" />
+  <String Id="UITextSelAbsentLocal" Value="ローカルのハード ドライブにインストールします。" Overridable="yes" />
+  <String Id="UITextSelAbsentNetwork" Value="ネットワークから実行するように設定します。" Overridable="yes" />
+  <String Id="UITextSelAdvertiseAbsent" Value="「必要になった時にインストール」の設定を変更して、完全にアンインストールします。" Overridable="yes" />
+  <String Id="UITextSelAdvertiseAdvertise" Value="必要になった時にインストールされます。" Overridable="yes" />
+  <String Id="UITextSelAdvertiseCD" Value="「必要になった時にインストール」の設定を変更して、CD/DVD から実行するように設定します。" Overridable="yes" />
+  <String Id="UITextSelAdvertiseLocal" Value="「必要になった時にインストール」の設定を変更して、ローカルのハード ドライブにインストールします。" Overridable="yes" />
+  <String Id="UITextSelAdvertiseNetwork" Value="「必要になった時にインストール」の設定を変更して、ネットワークから実行するように設定します。" Overridable="yes" />
+  <String Id="UITextSelCDAbsent" Value="「CD/DVD から実行」の設定を変更して、完全にアンインストールします。" Overridable="yes" />
+  <String Id="UITextSelCDAdvertise" Value="「CD/DVD から実行」の設定を変更して、必要になった時にインストールされるように設定します。" Overridable="yes" />
+  <String Id="UITextSelCDCD" Value="CD/DVD から実行します。" Overridable="yes" />
+  <String Id="UITextSelCDLocal" Value="「CD/DVD から実行」の設定を変更して、ローカルのハード ドライブにインストールします。" Overridable="yes" />
+  <String Id="UITextSelChildCostNeg" Value="この機能はハード ドライブ上に [1] の空きを作ります。" Overridable="yes" />
+  <String Id="UITextSelChildCostPos" Value="この機能はハード ドライブ上に [1] を必要とします。" Overridable="yes" />
+  <String Id="UITextSelCostPending" Value="この機能に必要なディスク領域を調べています..." Overridable="yes" />
+  <String Id="UITextSelLocalAbsent" Value="ローカルのハード ドライブから削除して、完全にアンインストールします。" Overridable="yes" />
+  <String Id="UITextSelLocalAdvertise" Value="ローカルのハード ドライブから削除して、必要になった時にインストールされる設定に変更します。" Overridable="yes" />
+  <String Id="UITextSelLocalCD" Value="ローカルのハード ドライブから削除して、CD/DVD から実行する設定に変更します。" Overridable="yes" />
+  <String Id="UITextSelLocalLocal" Value="ローカルのハード ドライブにインストールします。" Overridable="yes" />
+  <String Id="UITextSelLocalNetwork" Value="ローカルのハード ドライブから削除して、ネットワークから実行する設定に変更します。" Overridable="yes" />
+  <String Id="UITextSelNetworkAbsent" Value="「ネットワークから実行」の設定を変更して、完全にアンインストールします。" Overridable="yes" />
+  <String Id="UITextSelNetworkAdvertise" Value="「ネットワークから実行」の設定を変更して、必要になった時にインストールされるように設定します。" Overridable="yes" />
+  <String Id="UITextSelNetworkLocal" Value="「ネットワークから実行」の設定を変更して、ローカルのハード ドライブにインストールします。" Overridable="yes" />
+  <String Id="UITextSelNetworkNetwork" Value="ネットワークから実行します。" Overridable="yes" />
+  <String Id="UITextSelParentCostNegNeg" Value="この機能はハード ドライブから [1] を解放します。[3] 個のうち [2] 個のサブ機能が選択されています。これらのサブ機能はハード ドライブから [4] を解放します。" Overridable="yes" />
+  <String Id="UITextSelParentCostNegPos" Value="この機能はハード ドライブから [1] を解放します。[3] 個のうち [2] 個のサブ機能が選択されています。これらのサブ機能は [4] のハード ドライブ領域を必要とします。" Overridable="yes" />
+  <String Id="UITextSelParentCostPosNeg" Value="この機能は [1] のハード ドライブ領域を必要とします。[3] 個のうち [2] 個のサブ機能が選択されています。これらのサブ機能はハード ドライブから [4] を解放します。" Overridable="yes" />
+  <String Id="UITextSelParentCostPosPos" Value="この機能は [1] のハード ドライブ領域を必要とします。[3] 個のうち [2] 個のサブ機能が選択されています。これらのサブ機能は [4] のハード ドライブ領域を必要とします。" Overridable="yes" />
+  <String Id="UITextTimeRemaining" Value="残り時間: {[1] 分 }{[2] 秒}" Overridable="yes" />
+  <String Id="UITextVolumeCostAvailable" Value="空き領域" Overridable="yes" />
+  <String Id="UITextVolumeCostDifference" Value="残領域" Overridable="yes" />
+  <String Id="UITextVolumeCostRequired" Value="必要な領域" Overridable="yes" />
+  <String Id="UITextVolumeCostSize" Value="ディスク サイズ" Overridable="yes" />
+  <String Id="UITextVolumeCostVolume" Value="ボリューム" Overridable="yes" />
+</WixLocalization>

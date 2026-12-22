@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="827b106a-3949-41e4-a432-dbecdca1df47" revisionNumber="1">
+	<developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+		<introduction>
+			<para>
+        このセクションのトピックでは、プロジェクトの存続期間にわたって EvMUTE に加えられたさまざまな変更について説明します。
+      </para>
+		</introduction>
+
+    <section>
+      <title>既知の不具合</title>
+      <content>
+        <para>ストア版において、インストール直後の初回時のみにおいて、シャットダウン動作で消音動作が行われない場合があります。</para>
+      </content>
+    </section>
+    <section>
+			<title>バージョン履歴</title>
+			<content>
+				<para>変更履歴の詳細については、下のバージョンを選択してください。</para>
+
+				<list class="bullet">
+					<listItem>
+						<para><link xlink:href="ebdff348-e5d5-43d1-9759-395da4b0e54b" /></para>
+          </listItem>
+          <listItem>
+            <para>
+              <link xlink:href="9E04FF3B-265E-4726-8715-2F3C96268466" />
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <link xlink:href="67B1888A-B5B6-40D8-A694-5AAF0CA5211F" />
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <link xlink:href="025973a9-bb50-49ca-b404-3aff73d04114" />
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <link xlink:href="66b58967-0d87-4df5-974f-e47d88e8bc44" />
+            </para>
+          </listItem>
+          <listItem>
+            <para>
+              <link xlink:href="1793ef19-008d-48a4-b379-f1e12e9bb6e8" />
+            </para>
+          </listItem>
+        </list>
+			</content>
+    </section>
+    <relatedTopics>
+		</relatedTopics>
+
+	</developerConceptualDocument>
+</topic>

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topic id="67B1888A-B5B6-40D8-A694-5AAF0CA5211F" revisionNumber="1">
+	<developerConceptualDocument xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5" xmlns:xlink="http://www.w3.org/1999/xlink">
+		<introduction>
+			<para>Version 1.0.2.0 was released on <date>2019/03/09</date>.
+			</para>
+		</introduction>
+
+		<section>
+			<title>変更点</title>
+			<content>
+
+				<list class="bullet">
+					<listItem>
+						<para>ヘルプファイルを追加</para>
+					</listItem>
+
+				</list>
+
+			</content>
+		</section>
+
+		<relatedTopics>
+			<link xlink:href="827b106a-3949-41e4-a432-dbecdca1df47" />
+		</relatedTopics>
+
+	</developerConceptualDocument>
+</topic>
