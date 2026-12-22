@@ -11,7 +11,9 @@ env:
   BUILD_CONFIGURATION: Release
 
 permissions:
-  contents: write
+  contents: write       # create the draft GitHub Release
+  id-token: write       # OIDC token for the Sigstore signing certificate (artifact attestations)
+  attestations: write   # store artifact attestations
 
 jobs:
   build:
@@ -215,6 +217,16 @@ jobs:
 
       - name: Build Installer (ARM64)
         run: msbuild ${{ env.SOLUTION_FILE_PATH }} /m /p:Configuration=${{ env.BUILD_CONFIGURATION }} /p:Platform="ARM64" /t:installer:Rebuild
+
+      # Artifact attestations are available only for public repositories on GitHub Free/Pro/Team.
+      # Skipped while the repository is private; runs automatically once it is public.
+      - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            installer/bin/*/Release/*_SETUP_*.msi
+            EvMUTEStorePackage/AppPackages/*_x86_x64_arm64.msixbundle
 
       - name: Upload Installer MSI Artifacts
         uses: actions/upload-artifact@v7

@@ -1,5 +1,5 @@
 * EvMUTE
-Copyright (c) 2019 Takamasa IMAMURA [UNAGI]
+Copyright (c) 2019 Takamasa IMAMURA (EvMUTE)
 
 =====
 * WTL / Windows Template Library

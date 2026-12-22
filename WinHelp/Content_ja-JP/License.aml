@@ -8,12 +8,9 @@
     <section address="Section2">
       <title>著作権情報</title>
       <content>
-        <para>EvMUTE はフリーソフトウェアです。
-          <copyright>
-            <trademark>Copyright</trademark>
-            <year>2019</year>
-            <holder>Takamasa IMAMURA, UNAGI</holder>
-          </copyright>
+        <para>EvMUTE は MIT ライセンスのもとで公開されているオープンソースソフトウェアです。
+        </para>
+        <para>Copyright &#169; 2019 Takamasa IMAMURA [UNAGI]
         </para>
       </content>
     </section>

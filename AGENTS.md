@@ -104,7 +104,8 @@ msbuild EvMUTE.sln /m /p:Configuration=Release /p:Platform="ARM64" /t:installer:
 
 ## 6. CI / リリース（`.github/workflows/msbuild.yml`）
 
-- トリガーは `push.tags: ['v*']` と `workflow_dispatch` のみ。`permissions` は `contents: write`（Release 作成用）。
+- トリガーは `push.tags: ['v*']` と `workflow_dispatch` のみ。`permissions` は `contents: write`（Release 作成用）、`id-token: write` と `attestations: write`（artifact attestation 用）。
+- **Artifact attestation**: `actions/attest@v4` で MSI（3 アーキテクチャ）と `.msixbundle` のビルドプロベナンスを生成する。GitHub Free / Pro / Team では公開リポジトリでしか使えないため、`if: ${{ !github.event.repository.private }}` でリポジトリが非公開の間はスキップされる。利用者は `gh attestation verify <ファイル> -R unagiworks/evmute` で検証できる。
 - ビルド内容: `EvMUTE`（Debug / DesktopBridge Release、x64）、Store 用 MSIX（x86 / x64 / ARM64 と `.msixbundle` / `.msixupload`）、MSI インストーラー（x64 / x86 / ARM64）。MSI と MSIX は Actions の Artifact としてアップロードされる。
 - **Store パッケージの secrets**: `MSIX_PFX_BASE64`, `MSIX_PFX_PASSWORD`, `MSIX_CERT_THUMBPRINT`, `MSIX_PACKAGE_IDENTITY_NAME`, `MSIX_PACKAGE_PUBLISHER`, `MSIX_TIMESTAMP_URL`。いずれも未設定でもビルドは通る（`MSIX_PFX_BASE64` が無ければ未署名、Identity 系が無ければ manifest の値をそのまま使用）。
 - **manifest の書き換え**: Identity 系 secrets がある場合、`Package.appxmanifest` を書き換える前に `git update-index --assume-unchanged` を適用し、後続ビルドの `git describe --dirty` をクリーンに保つ。この順序を崩さないこと。
