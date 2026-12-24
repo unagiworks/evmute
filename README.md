@@ -1,5 +1,9 @@
 # EvMUTE
 
+[![Build provenance: attested](https://img.shields.io/badge/build_provenance-attested-2ea44f?logo=github)](https://github.com/unagiworks/evmute/attestations)
+[![Release: immutable](https://img.shields.io/badge/release-immutable-2ea44f?logo=github)](https://github.com/unagiworks/evmute/releases/latest)
+[![SLSA Build L2](https://img.shields.io/badge/SLSA-Build_L2-blue)](https://slsa.dev/spec/v1.0/levels)
+
 PC のスリープ・サスペンドやサインアウト・シャットダウン時にシステム音量を自動でミュートし、次回起動・復帰直後の不意なサウンド出力を防止する Windows 常駐ユーティリティです。
 
 > EvMUTE is a Windows resident utility that automatically mutes system audio on suspend, sign-out, or shutdown to prevent unexpected sound output when you resume or start your PC.
@@ -22,6 +26,25 @@ PC のスリープ・サスペンドやサインアウト・シャットダウ�
   - 通常版（MSI インストーラー）: Windows 10 / Windows 11
   - Microsoft Store 版（DesktopBridge / MSIX）: Windows 10 バージョン 1809（10.0.17763）以降 / Windows 11
 - **アーキテクチャ**: `x86` / `x64` / `ARM64`
+
+## ダウンロードしたファイルの検証 / Verifying downloads
+
+[Releases](https://github.com/unagiworks/evmute/releases) で配布している MSI インストーラーは、GitHub Actions でビルドされ、次の 2 種類の証明（attestation）が付いています。[GitHub CLI](https://cli.github.com/)（`gh`）で検証できます。
+
+> The MSI installers on the Releases page are built by GitHub Actions and carry the following attestations. You can verify them with the GitHub CLI.
+
+- **Artifact attestations**（ビルドプロベナンス）: このリポジトリのワークフロー（`.github/workflows/msbuild.yml`）で、タグのコミットからビルドされたことを証明します。
+- **Release attestations**（Immutable releases）: Release に添付されたファイルそのものであり、公開後に差し替えられていないことを証明します。
+
+```powershell
+# ビルドの出どころを検証 / Verify build provenance
+gh attestation verify EvMUTE_x64_SETUP_V1_0_5_0.msi -R unagiworks/evmute
+
+# Release の添付ファイルと一致するかを検証 / Verify the file matches the release asset
+gh release verify-asset v1.0.5 EvMUTE_x64_SETUP_V1_0_5_0.msi -R unagiworks/evmute
+```
+
+ファイル名とバージョンは、ダウンロードしたものに合わせて読み替えてください。
 
 ## スタートアップ登録と設定の保存先
 
